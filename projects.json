@@ -1,0 +1,15 @@
+{
+  "projects": [
+    { "repo": "a-que-suena", "emoji": "🎧", "name": "¿A qué suena Ecuador?", "desc": "Adivina 8 paisajes sonoros. Reta a tus amigos.", "tags": ["juego", "audio"], "fecha": "2026-12-11" },
+    { "repo": "foto-lista", "emoji": "🖼️", "name": "Foto Lista", "desc": "Fotos perfectas para IG: 4:5, 9:16, fondo difuminado y carrusel panorámico.", "tags": ["instagram", "fotos"], "fecha": "2026-12-11" },
+    { "repo": "portada-express", "emoji": "✨", "name": "Portada Express", "desc": "Portadas de reels y posts en 10 segundos con 8 plantillas.", "tags": ["instagram", "diseño"], "fecha": "2026-12-11" },
+    { "repo": "reto-en-15", "emoji": "🎬", "name": "Reto en 15", "desc": "Guion de reel en 1 clic: gancho, tomas, caption y teleprompter.", "tags": ["reels", "creadores"], "fecha": "2026-12-11" },
+    { "repo": "paleta-pro", "emoji": "🎨", "name": "Paleta Pro", "desc": "Paletas con la barra espaciadora, contraste WCAG y Tailwind.", "tags": ["diseño", "color"], "fecha": "2026-12-11" },
+    { "repo": "qr-directo", "emoji": "🔳", "name": "QR Directo", "desc": "QR con estilo, logo y marco para links, WhatsApp, Wi-Fi o IG.", "tags": ["negocio", "qr"], "fecha": "2026-12-11" },
+    { "repo": "memoria-relampago", "emoji": "⚡", "name": "Memoria Relámpago", "desc": "Juego de memoria con 3 modos. ¿Hasta qué nivel llegas?", "tags": ["juego"], "fecha": "2026-12-11" },
+    { "repo": "foco-25", "emoji": "⏱️", "name": "Foco 25", "desc": "Pomodoro con lluvia, ruido marrón, estadísticas y racha.", "tags": ["productividad"], "fecha": "2026-12-11" },
+    { "repo": "divide-la-cuenta", "emoji": "🧾", "name": "Divide la Cuenta", "desc": "Partes iguales o por consumo, exacto al centavo, directo a WhatsApp.", "tags": ["dinero", "amigos"], "fecha": "2026-12-11" },
+    { "repo": "mini-catalogo", "emoji": "🛍️", "name": "Mini Catálogo", "desc": "Tu tienda con carrito y pedidos por WhatsApp en un solo archivo.", "tags": ["negocio", "whatsapp"], "fecha": "2026-12-11" },
+    { "repo": "glowfold-studio", "emoji": "🪽", "name": "Glowfold Studio", "desc": "Controla energía con tus manos, retratos con alas y trípticos 3D.", "tags": ["cámara", "3d"], "fecha": "2026-12-11" }
+  ]
+}

@@ -1,2 +1,35 @@
-# juano
-xd
+<div align="center">
+
+# ✨ Juano Labs
+
+**Herramientas y juegos gratis para creadores. Un proyecto nuevo cada día.**
+
+[![Web](https://img.shields.io/badge/▶_Abrir-Juano_Labs-ff3d81?style=for-the-badge)](https://juanogloja.github.io/juano/) [![Instagram](https://img.shields.io/badge/@diegx__xd__gl-Sígueme-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/diegx_xd_gl/)
+
+<a href="https://juanogloja.github.io/juano/"><img src="assets/screenshot.jpg" alt="Juano Labs" width="820"></a>
+
+</div>
+
+## 🧪 Proyectos
+
+|  | Proyecto | Qué hace | |
+|---|---|---|---|
+| 🎧 | [¿A qué suena Ecuador?](https://juanogloja.github.io/a-que-suena/) | Escucha 8 paisajes sonoros de Ecuador y adivina cuál es. Más rápido = más puntos. | [código](https://github.com/Juanogloja/a-que-suena) |
+| 🖼️ | [Foto Lista](https://juanogloja.github.io/foto-lista/) | Tu foto, lista para postear: formatos exactos de Instagram sin recortes feos. | [código](https://github.com/Juanogloja/foto-lista) |
+| ✨ | [Portada Express](https://juanogloja.github.io/portada-express/) | Portadas de reels, posts e historias que paran el scroll. En 10 segundos. | [código](https://github.com/Juanogloja/portada-express) |
+| 🎬 | [Reto en 15](https://juanogloja.github.io/reto-en-15/) | Tu próximo reel, escrito en 1 clic. | [código](https://github.com/Juanogloja/reto-en-15) |
+| 🎨 | [Paleta Pro](https://juanogloja.github.io/paleta-pro/) | Paletas bonitas y accesibles. Pulsa espacio y listo. | [código](https://github.com/Juanogloja/paleta-pro) |
+| 🔳 | [QR Directo](https://juanogloja.github.io/qr-directo/) | Códigos QR con estilo, tu logo y un marco que invita a escanear. | [código](https://github.com/Juanogloja/qr-directo) |
+| ⚡ | [Memoria Relámpago](https://juanogloja.github.io/memoria-relampago/) | Mira la secuencia, repítela. ¿Hasta qué nivel llegas? | [código](https://github.com/Juanogloja/memoria-relampago) |
+| ⏱️ | [Foco 25](https://juanogloja.github.io/foco-25/) | Pomodoro bonito y sin distracciones. Enfócate de verdad. | [código](https://github.com/Juanogloja/foco-25) |
+| 🧾 | [Divide la Cuenta](https://juanogloja.github.io/divide-la-cuenta/) | Cuentas claras, amistades largas. Exacto al centavo. | [código](https://github.com/Juanogloja/divide-la-cuenta) |
+| 🛍️ | [Mini Catálogo](https://juanogloja.github.io/mini-catalogo/) | Tu tienda con carrito y pedidos por WhatsApp. Sin comisiones ni cuenta. | [código](https://github.com/Juanogloja/mini-catalogo) |
+| 🪽 | [Glowfold Studio](https://juanogloja.github.io/glowfold-studio/) | Energía con tus manos, retratos con alas y trípticos 3D. | [código](https://github.com/Juanogloja/glowfold-studio) |
+
+Todo es HTML, CSS y JavaScript puro, funciona en el navegador y no sube tus datos.
+
+## 💜 Apoya
+
+⭐ Dale estrella a los repos que te gusten y sígueme en **[Instagram @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** para ver el proyecto de mañana.
+
+<sub>`projects.json` alimenta esta página y el carrusel “Más proyectos” de cada app.</sub>
