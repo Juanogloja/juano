@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juano Labs · Un proyecto nuevo cada día · @diegx_xd_gl</title>
+<meta name="description" content="Herramientas y juegos gratis para creadores: fotos para IG, portadas, guiones de reels, QR, paletas y más. Un proyecto nuevo cada día, código abierto.">
+<meta property="og:title" content="Juano Labs ✨ · Un proyecto nuevo cada día">
+<meta property="og:description" content="Herramientas y juegos gratis para creadores. Código abierto.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="stylesheet" href="assets/jl.css">
+<style>
+.hero h1{max-width:16ch}
+.stats{display:flex;justify-content:center;gap:clamp(1rem,5vw,3rem);margin:1.6rem 0 0;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats b{display:block;font-size:clamp(2rem,6vw,3rem);font-weight:900;letter-spacing:-.05em}
+.stats span{font:700 .7rem var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.cta-top{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.p{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.3rem;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.p::before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,129,.22),transparent 65%);transition:.4s}
+.p:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 30px 60px -30px rgba(255,61,129,.45)}
+.p:hover::before{transform:scale(1.4)}
+.p .e{font-size:2.6rem;line-height:1}
+.p h3{margin:.2rem 0 0;font-size:1.25rem;letter-spacing:-.03em}
+.p p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.p .tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.p .tags span{font:700 .66rem var(--mono);padding:.2rem .45rem;border-radius:6px;background:var(--card2);color:var(--muted)}
+.p .act{display:flex;gap:.5rem;margin-top:.4rem}
+.p .act a{flex:1}
+.new{position:absolute;top:1rem;right:1rem;font:800 .66rem var(--mono);padding:.3rem .5rem;border-radius:7px;background:var(--grad);color:#1a0d12;letter-spacing:.08em}
+.stars{font:700 .8rem var(--mono);color:var(--orange)}
+</style>
+<script defer src="assets/jl.js"></script>
+<script defer src="hub.js"></script>
+</head>
+<body data-repo="juano" data-rail="off">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Nuevo proyecto cada día</span>
+    <h1>Herramientas gratis para <span class="g">creadores</span>.</h1>
+    <p class="lead">Fotos para IG, portadas, guiones de reels, QR, juegos y más. Todo funciona en tu navegador y el código es abierto.</p>
+    <div class="stats"><div><b id="nProy">11</b><span>proyectos</span></div><div><b id="nStars">★</b><span>estrellas</span></div><div><b>$0</b><span>cuesta usarlos</span></div></div>
+    <div class="cta-top">
+      <a class="btn big jl-ig" href="https://www.instagram.com/diegx_xd_gl/" target="_blank" rel="noopener">Sígueme para el de mañana</a>
+      <a class="btn big ghost" href="https://github.com/Juanogloja" target="_blank" rel="noopener">Ver en GitHub</a>
+    </div>
+  </section>
+  <div class="filters" id="filtros"></div>
+  <section class="grid" id="grid" aria-label="Proyectos"></section>
+</main>
+</body>
+</html>
