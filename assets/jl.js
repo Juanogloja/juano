@@ -10,7 +10,8 @@
   const HUB = SITE + 'juano/';
   const body = document.body;
   const repo = body.dataset.repo || '';
-  const here = repo ? SITE + repo + '/' : location.href;
+  // data-path permite proyectos en subcarpetas, p. ej. data-repo="juano" data-path="juano/mi-proyecto"
+  const here = body.dataset.path ? SITE + body.dataset.path + '/' : repo ? SITE + repo + '/' : location.href;
 
   const FALLBACK = [
     { repo: 'a-que-suena', emoji: '🎧', name: '¿A qué suena?', desc: 'Adivina paisajes sonoros de Ecuador' },
@@ -61,7 +62,7 @@
 
   function renderRail(list) {
     const rail = foot.querySelector('.jl-rail');
-    rail.replaceChildren(...list.filter(p => p.repo !== repo).map(p => {
+    rail.replaceChildren(...list.filter(p => (p.url || SITE + p.repo + '/') !== here).map(p => {
       const a = document.createElement('a');
       a.href = p.url || SITE + p.repo + '/';
       const em = document.createElement('em'); em.textContent = p.emoji || '✨';
