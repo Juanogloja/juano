@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta de Sorteos para Instagram · Elige ganador de comentarios gratis · Juano Labs</title>
+<meta name="description" content="Pega los @ de tus comentarios, quita duplicados y gira la ruleta para elegir ganador y suplentes. Sorteo transparente para Instagram, gratis y sin subir datos.">
+<meta property="og:title" content="Ruleta de Sorteos 🎡 · Elige ganador en vivo">
+<meta property="og:description" content="Pega los @, gira y comparte el ganador en tu historia. Gratis, en tu navegador.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/ruleta-sorteo/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+textarea{width:100%;min-height:170px;padding:.9rem;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;resize:vertical}
+textarea:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+label{font-weight:800;display:block;margin-bottom:.4rem}
+.wheel-box{position:relative;max-width:460px;margin:0 auto}
+#rueda{width:100%;height:auto;display:block;border-radius:50%;box-shadow:var(--shadow)}
+.pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:2.2rem;filter:drop-shadow(0 4px 6px #0008)}
+.winner{font:900 clamp(1.8rem,7vw,3rem);letter-spacing:-.03em;text-align:center;min-height:1.3em;margin:.8rem 0}
+.sup{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+input[type=number]{width:90px;padding:.5rem;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/ruleta-sorteo">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Sorteos limpios y transparentes</span>
+    <h1>Gira y elige <span class="g">ganador</span>.</h1>
+    <p class="lead">Pega los @ de tus comentarios, quita repetidos y deja que la ruleta decida. Graba la pantalla y listo: sorteo en vivo.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Participantes</h2>
+      <div><label for="lista">Un nombre o @ por línea (o separados por coma)</label>
+      <textarea id="lista" placeholder="@ana&#10;@luis&#10;@maria" aria-describedby="info"></textarea></div>
+      <div class="row">
+        <label for="supl" style="margin:0">Suplentes</label><input id="supl" type="number" min="0" max="5" value="2">
+        <button class="btn sm ghost" id="ejemplo" type="button">Cargar ejemplo</button>
+        <button class="btn sm ghost" id="limpiar" type="button">Borrar</button>
+      </div>
+      <p id="info" class="muted" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card stack" aria-labelledby="t2">
+      <h2 id="t2">2. ¡Gira!</h2>
+      <div class="wheel-box"><span class="pin" aria-hidden="true">🔻</span><canvas id="rueda" width="800" height="800" role="img" aria-label="Ruleta con los participantes"></canvas></div>
+      <button class="btn p big" id="girar" type="button">🎡 Girar ruleta</button>
+      <div class="winner" id="ganador" role="status" aria-live="assertive"></div>
+      <div class="sup" id="suplentes"></div>
+      <div class="row" id="acciones" hidden>
+        <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn ghost" id="copiar" type="button">📋 Copiar resultado</button>
+        <button class="btn ghost" id="reto" type="button">🔗 Enlace del sorteo</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

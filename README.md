@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 🎡 | [Ruleta de Sorteos](https://juanogloja.github.io/juano/ruleta-sorteo/) | Pega los @ de tus comentarios y gira: ganador y suplentes en vivo. | [código](https://github.com/Juanogloja/juano/tree/main/ruleta-sorteo) |
 | 🎧 | [¿A qué suena Ecuador?](https://juanogloja.github.io/a-que-suena/) | Escucha 8 paisajes sonoros de Ecuador y adivina cuál es. Más rápido = más puntos. | [código](https://github.com/Juanogloja/a-que-suena) |
 | 🖼️ | [Foto Lista](https://juanogloja.github.io/foto-lista/) | Tu foto, lista para postear: formatos exactos de Instagram sin recortes feos. | [código](https://github.com/Juanogloja/foto-lista) |
 | ✨ | [Portada Express](https://juanogloja.github.io/portada-express/) | Portadas de reels, posts e historias que paran el scroll. En 10 segundos. | [código](https://github.com/Juanogloja/portada-express) |
