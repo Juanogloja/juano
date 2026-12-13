@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/caption-perfecto/",
+      "emoji": "✍️",
+      "name": "Caption Perfecto",
+      "desc": "Cuenta caracteres y hashtags, mira dónde se corta el «más…» y saca nota a tu caption de IG.",
+      "tags": [
+        "instagram",
+        "captions",
+        "hashtags"
+      ],
+      "fecha": "2026-12-13"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/ruleta-sorteo/",
       "emoji": "🎡",
       "name": "Ruleta de Sorteos",
