@@ -2,13 +2,18 @@
 /* Juano Labs hub · @diegx_xd_gl */
 const $ = id => document.getElementById(id);
 const SITE = 'https://juanogloja.github.io/';
-let proyectos = [], filtro = 'todos', estrellas = {};
+let proyectos = [], filtro = 'todos', busca = '', estrellas = {};
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
 const esNuevo = f => f && (Date.now() - new Date(f + 'T00:00:00').getTime()) < 3 * 864e5;
 
 function pintar() {
-  const lista = proyectos.filter(p => filtro === 'todos' || (filtro === 'nuevos' ? esNuevo(p.fecha) : (p.tags || []).includes(filtro)));
+  const q = norm(busca).trim();
+  const lista = proyectos.filter(p => (filtro === 'todos' || (filtro === 'nuevos' ? esNuevo(p.fecha) : (p.tags || []).includes(filtro))) &&
+    (!q || norm([p.name, p.desc, ...(p.tags || [])].join(' ')).includes(q)));
+  $('cuenta').textContent = lista.length + (lista.length === 1 ? ' proyecto' : ' proyectos');
+  if (!lista.length) { $('grid').replaceChildren(el('p', 'vacio', 'No encontré nada con eso 🤔 Prueba otra palabra o quita el filtro.')); return; }
   $('grid').replaceChildren(...lista.map(p => {
     const a = el('article', 'p');
     if (esNuevo(p.fecha)) a.append(el('span', 'new', 'NUEVO'));
@@ -27,11 +32,14 @@ function filtros() {
   const tags = ['todos', 'nuevos', ...new Set(proyectos.flatMap(p => p.tags || []))];
   $('filtros').replaceChildren(...tags.map(t => {
     const b = el('button', 'chip', t === 'todos' ? 'Todos' : t === 'nuevos' ? '🆕 Nuevos' : '#' + t); b.type = 'button';
-    b.setAttribute('aria-pressed', String(t === filtro)); b.onclick = () => { filtro = t; filtros(); pintar(); }; return b;
+    b.setAttribute('aria-pressed', String(t === filtro)); b.onclick = () => { filtro = t; history.replaceState(null, '', t === 'todos' ? location.pathname : '#' + t); filtros(); pintar(); }; return b;
   }));
 }
+$('q').addEventListener('input', e => { busca = e.target.value; pintar(); });
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   proyectos = (d.projects || []).slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && (h === 'nuevos' || proyectos.some(p => (p.tags || []).includes(h)))) filtro = h;
   filtros(); pintar();
   return fetch('https://api.github.com/users/Juanogloja/repos?per_page=100');
 }).then(r => (r && r.ok ? r.json() : [])).then(repos => {

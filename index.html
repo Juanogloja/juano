@@ -20,6 +20,9 @@
 .stats b{display:block;font-size:clamp(2rem,6vw,3rem);font-weight:900;letter-spacing:-.05em}
 .stats span{font:700 .7rem var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
 .cta-top{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.buscar{display:block;width:min(100%,460px);margin:1.2rem auto 0;padding:.8rem 1.1rem;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit}
+.buscar:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 0}
 .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.4rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
 .p{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.3rem;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
@@ -51,7 +54,10 @@
       <a class="btn big ghost" href="https://github.com/Juanogloja" target="_blank" rel="noopener">Ver en GitHub</a>
     </div>
   </section>
+  <label class="sr" for="q">Buscar proyecto</label>
+  <input class="buscar" id="q" type="search" placeholder="🔍 Busca: sorteo, QR, fotos, juego…" autocomplete="off">
   <div class="filters" id="filtros"></div>
+  <p class="sr" id="cuenta" role="status" aria-live="polite"></p>
   <section class="grid" id="grid" aria-label="Proyectos"></section>
 </main>
 </body>
