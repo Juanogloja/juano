@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contador de Caracteres para Captions de Instagram + Vista Previa · Juano Labs</title>
+<meta name="description" content="Cuenta caracteres, hashtags y emojis de tu caption de Instagram, mira dónde se corta el «más…» y obtén una nota de 0 a 100. Gratis, sin subir tus textos.">
+<meta property="og:title" content="Caption Perfecto ✍️ · Contador y vista previa para Instagram">
+<meta property="og:description" content="¿Dónde se corta tu caption? Cuenta, previsualiza y puntúa tu texto antes de publicar.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/caption-perfecto/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+textarea{width:100%;min-height:210px;padding:.9rem;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+label{font-weight:800;display:block;margin-bottom:.4rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.5rem}
+.stat{border:1px solid var(--line);border-radius:12px;padding:.55rem .6rem;text-align:center}
+.stat b{display:block;font:900 1.35rem system-ui}.stat span{font-size:.75rem;color:var(--muted)}
+.stat.mal b{color:#ff5470}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.nota{font:900 3.4rem/1 system-ui;letter-spacing:-.04em}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.checks li{font-size:.92rem}
+.ig{background:#fff;color:#111;border-radius:16px;padding:.8rem;max-width:420px;margin:0 auto;font:14px/1.4 system-ui;width:100%}
+.ig .h{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;font-weight:700}
+.ig .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.ig .img{aspect-ratio:1;background:linear-gradient(135deg,#ece9f5,#d8d2ee);border-radius:6px;margin-bottom:.5rem;display:grid;place-items:center;font-size:2.6rem}
+.ig .cap{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.ig .mas{color:#8e8e8e}
+.ig .tag{color:#00376b}
+.ig .resto{opacity:.35}
+.tog{display:flex;gap:.5rem;justify-content:center;margin-bottom:.6rem}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/caption-perfecto">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Antes de publicar</span>
+    <h1>Que tu caption no se <span class="g">corte</span>.</h1>
+    <p class="lead">Cuenta caracteres, hashtags y emojis, mira exactamente dónde aparece el «más…» y consigue una nota de 0 a 100. Todo en tu navegador.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Escribe tu caption</h2>
+      <div><label for="txt">Tu texto</label>
+      <textarea id="txt" placeholder="Empieza con un gancho que pare el scroll 👀&#10;&#10;Cuenta tu historia aquí…&#10;&#10;¿Y tú qué opinas? Cuéntame 👇&#10;#ecuador #creadores"></textarea></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat" id="s-car"><b>0</b><span>de 2200</span></div>
+        <div class="stat" id="s-has"><b>0</b><span>hashtags /30</span></div>
+        <div class="stat"><b id="n-emo">0</b><span>emojis</span></div>
+        <div class="stat"><b id="n-men">0</b><span>menciones</span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="barra"></i></div>
+      <div class="row">
+        <button class="btn sm ghost" id="ejemplo" type="button">Cargar ejemplo</button>
+        <button class="btn sm ghost" id="espacios" type="button" title="Añade un carácter invisible para que Instagram no borre tus saltos de línea">Proteger saltos de línea</button>
+        <button class="btn sm ghost" id="limpiar" type="button">Borrar</button>
+      </div>
+    </section>
+    <section class="card stack" aria-labelledby="t2">
+      <h2 id="t2">2. Así se verá</h2>
+      <div class="tog" role="group" aria-label="Lugar de la vista previa">
+        <button class="chip on" type="button" data-lim="125" aria-pressed="true">Feed (125)</button>
+        <button class="chip" type="button" data-lim="90" aria-pressed="false">Reels (90)</button>
+      </div>
+      <div class="ig" aria-label="Vista previa del post">
+        <div class="h"><span class="av"></span><span>tu_cuenta</span></div>
+        <div class="img" aria-hidden="true">📸</div>
+        <div class="cap" id="prev"></div>
+      </div>
+      <div class="row" style="justify-content:center;align-items:flex-end;gap:1rem">
+        <div><div class="nota" id="nota" role="status" aria-live="polite">0</div><span class="muted">de 100</span></div>
+      </div>
+      <ul class="checks" id="checks" aria-label="Revisión del caption"></ul>
+      <div class="row">
+        <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn ghost" id="copiar" type="button">📋 Copiar caption</button>
+        <button class="btn ghost" id="reto" type="button">🔗 Retar a un amigo</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
