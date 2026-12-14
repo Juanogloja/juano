@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 📈 | [Calculadora de Engagement](https://juanogloja.github.io/juano/calculadora-engagement/) | Tasa de interacción de tu IG con guardados y compartidos, comparada con tu tamaño de cuenta. | [código](https://github.com/Juanogloja/juano/tree/main/calculadora-engagement) |
 | ✍️ | [Caption Perfecto](https://juanogloja.github.io/juano/caption-perfecto/) | Contador de caracteres con vista previa del «más…» y nota 0–100 para tu caption de IG. | [código](https://github.com/Juanogloja/juano/tree/main/caption-perfecto) |
 | 🎡 | [Ruleta de Sorteos](https://juanogloja.github.io/juano/ruleta-sorteo/) | Pega los @ de tus comentarios y gira: ganador y suplentes en vivo. | [código](https://github.com/Juanogloja/juano/tree/main/ruleta-sorteo) |
 | 🎧 | [¿A qué suena Ecuador?](https://juanogloja.github.io/a-que-suena/) | Escucha 8 paisajes sonoros de Ecuador y adivina cuál es. Más rápido = más puntos. | [código](https://github.com/Juanogloja/a-que-suena) |

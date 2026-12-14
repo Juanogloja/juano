@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Engagement de Instagram Gratis · Tasa de interacción · Juano Labs</title>
+<meta name="description" content="Calcula la tasa de engagement de tu cuenta de Instagram con likes, comentarios, guardados y compartidos. Compárala con la referencia de tu tamaño y recibe consejos. Gratis, sin subir datos.">
+<meta property="og:title" content="Calculadora de Engagement 📈 · ¿Tu cuenta está sana?">
+<meta property="og:description" content="Mide tu tasa de interacción en Instagram, compárala con tu tamaño de cuenta y comparte tu resultado en historias.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/calculadora-engagement/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+label{font-weight:800;display:block;margin-bottom:.35rem}
+input[type=number]{width:100%;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;min-width:0}
+input[type=number]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.post{border:1px solid var(--line);border-radius:14px;padding:.7rem;display:grid;gap:.5rem}
+.post h3{margin:0;font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+.f4{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.f4 label{font-weight:700;font-size:.8rem;margin:0 0 .2rem}
+.er{font:900 4rem/1 system-ui;letter-spacing:-.04em}
+.nivel{display:inline-block;padding:.3rem .8rem;border-radius:99px;font-weight:800;border:1px solid var(--line2)}
+.escala{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#ff5470 0 33%,#ffb454 33% 66%,#3ddc97 66%);margin:1.4rem 0 .4rem}
+.escala i{position:absolute;top:-6px;width:6px;height:24px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #000;left:0;transition:left .35s}
+.tips{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.tips li{font-size:.92rem}
+.mix{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center}
+.mix div{border:1px solid var(--line);border-radius:12px;padding:.45rem .2rem}
+.mix b{display:block;font:900 1.1rem system-ui}.mix span{font-size:.72rem;color:var(--muted)}
+@media(min-width:520px){.f4{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/calculadora-engagement">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Conoce tus números</span>
+    <h1>¿Tu cuenta <span class="g">engancha</span> de verdad?</h1>
+    <p class="lead">Mete tus seguidores y las métricas de tus últimos posts. Calculamos tu tasa de engagement, la comparamos con la referencia de tu tamaño y te damos consejos. Todo en tu navegador.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Tus datos</h2>
+      <div><label for="seg">Seguidores</label>
+      <input id="seg" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 8500"></div>
+      <div id="posts" class="stack"></div>
+      <div class="row">
+        <button class="btn sm ghost" id="add" type="button">➕ Añadir post</button>
+        <button class="btn sm ghost" id="ejemplo" type="button">Cargar ejemplo</button>
+        <button class="btn sm ghost" id="limpiar" type="button">Borrar</button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:0">Usa 3–10 posts recientes para un promedio fiable. Tus datos no salen de este dispositivo.</p>
+    </section>
+    <section class="card stack" aria-labelledby="t2">
+      <h2 id="t2">2. Tu resultado</h2>
+      <div class="row" style="align-items:flex-end;gap:1rem">
+        <div><div class="er" id="er" role="status" aria-live="polite">—</div><span class="muted">engagement promedio</span></div>
+        <span class="nivel" id="nivel" aria-live="polite">Sin datos</span>
+      </div>
+      <div><div class="escala" aria-hidden="true"><i id="aguja"></i></div>
+      <div class="between muted" style="font-size:.75rem"><span id="e0">Bajo</span><span id="e1">Bueno</span><span id="e2">Excelente</span></div></div>
+      <div class="mix" id="mix" aria-label="Reparto de interacciones"></div>
+      <ul class="tips" id="tips" aria-live="polite"></ul>
+      <p class="muted" style="font-size:.78rem;margin:0">Referencias orientativas por tamaño de cuenta; varían según nicho y país. Fórmula: (likes + comentarios + guardados + compartidos) ÷ seguidores × 100.</p>
+      <div class="row">
+        <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn ghost" id="copiar" type="button">📋 Copiar resultado</button>
+        <button class="btn ghost" id="reto" type="button">🔗 Retar a un amigo</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

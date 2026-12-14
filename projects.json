@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/calculadora-engagement/",
+      "emoji": "📈",
+      "name": "Calculadora de Engagement",
+      "desc": "Mide tu tasa de interacción en IG con likes, comentarios, guardados y compartidos, y compárala con tu tamaño.",
+      "tags": [
+        "instagram",
+        "métricas",
+        "creadores"
+      ],
+      "fecha": "2026-12-14"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/caption-perfecto/",
       "emoji": "✍️",
       "name": "Caption Perfecto",
