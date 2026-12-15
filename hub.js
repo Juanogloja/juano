@@ -35,6 +35,12 @@ function filtros() {
     b.setAttribute('aria-pressed', String(t === filtro)); b.onclick = () => { filtro = t; history.replaceState(null, '', t === 'todos' ? location.pathname : '#' + t); filtros(); pintar(); }; return b;
   }));
 }
+$('sorpresa').addEventListener('click', () => {
+  if (!proyectos.length) return;
+  const p = proyectos[Math.floor(Math.random() * proyectos.length)];
+  if (window.JL && JL.toast) JL.toast('🎲 Te tocó: ' + p.name);
+  setTimeout(() => { location.href = p.url || SITE + p.repo + '/'; }, 700);
+});
 $('q').addEventListener('input', e => { busca = e.target.value; pintar(); });
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   proyectos = (d.projects || []).slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
