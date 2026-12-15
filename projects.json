@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/reflejos-100/",
+      "emoji": "⚡",
+      "name": "Reflejos 100",
+      "desc": "Test de reflejos en 5 rondas: tu tiempo en milisegundos, ranking local y reto para tus amigos.",
+      "tags": [
+        "juego",
+        "reflejos",
+        "reto"
+      ],
+      "fecha": "2026-12-15"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/calculadora-engagement/",
       "emoji": "📈",
       "name": "Calculadora de Engagement",

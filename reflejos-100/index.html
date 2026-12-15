@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflejos 100 · Test de reflejos y tiempo de reacción gratis · Juano Labs</title>
+<meta name="description" content="Test de reflejos en 5 rondas: mide tu tiempo de reacción en milisegundos, guarda tu ranking local y reta a tus amigos. Gratis, sin registro y sin subir datos.">
+<meta property="og:title" content="Reflejos 100 ⚡ · ¿Qué tan rápido eres?">
+<meta property="og:description" content="Toca cuando la pantalla se ponga verde. 5 rondas, tu promedio en milisegundos y un reto para tus amigos.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/reflejos-100/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.zona{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4rem;width:100%;min-height:300px;border:0;border-radius:22px;padding:1.2rem;font:inherit;color:#fff;cursor:pointer;background:#2a2740;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .1s}
+.zona:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.zona .ico{font-size:3.2rem;line-height:1}
+.zona .big2{font:900 clamp(2.4rem,11vw,4rem)/1 system-ui;letter-spacing:-.03em}
+.zona .peq{opacity:.8;font-weight:600}
+.zona.espera{background:#b3243f}
+.zona.ya{background:#12b76a;color:#04210f}
+.zona.pasado{background:#ff9d2e;color:#2b1700}
+.zona.fin{background:linear-gradient(135deg,#6a3bff,#ff3d81)}
+.pasos{display:flex;gap:.4rem;justify-content:center}
+.pasos i{width:14px;height:14px;border-radius:50%;background:var(--line2);display:block}
+.pasos i.ok{background:#3ddc97}.pasos i.mal{background:#ff9d2e}
+.res{font:900 3.6rem/1 system-ui;letter-spacing:-.04em}
+.rango{display:inline-block;padding:.3rem .8rem;border-radius:99px;font-weight:800;border:1px solid var(--line2)}
+.rondas{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;text-align:center}
+.rondas div{border:1px solid var(--line);border-radius:12px;padding:.45rem .1rem}
+.rondas b{display:block;font:900 1rem system-ui}.rondas span{font-size:.7rem;color:var(--muted)}
+ol.rank{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+ol.rank li{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem}
+ol.rank li.nuevo{border-color:var(--pink)}
+.reto{border:1px dashed var(--line2);border-radius:14px;padding:.7rem .9rem}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/reflejos-100">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Juego de reflejos</span>
+    <h1>¿Qué tan <span class="g">rápido</span> eres de verdad?</h1>
+    <p class="lead">Espera a que la pantalla se ponga verde y toca lo más rápido que puedas. 5 rondas, tu promedio en milisegundos, tu ranking local y un reto para tus amigos. Todo ocurre en tu navegador.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Juega</h2>
+      <div class="reto" id="reto" hidden></div>
+      <button class="zona" id="zona" type="button" aria-describedby="estado">
+        <span class="ico" id="ico" aria-hidden="true">⚡</span>
+        <span class="big2" id="grande">Toca para empezar</span>
+        <span class="peq" id="peq">Cuando se ponga verde, toca (o pulsa espacio)</span>
+      </button>
+      <div class="pasos" id="pasos" aria-hidden="true"></div>
+      <p id="estado" class="sr" role="status" aria-live="polite"></p>
+      <p class="muted" style="font-size:.82rem;margin:0">Si tocas antes de tiempo, esa ronda se repite. Tu ranking se guarda solo en este dispositivo.</p>
+    </section>
+    <section class="card stack" aria-labelledby="t2">
+      <h2 id="t2">2. Tu resultado</h2>
+      <div class="row" style="align-items:flex-end;gap:1rem">
+        <div><div class="res" id="prom" aria-live="polite">—</div><span class="muted">promedio (ms)</span></div>
+        <span class="rango" id="rango" aria-live="polite">Sin datos</span>
+      </div>
+      <div class="rondas" id="rondas" aria-label="Tiempos por ronda"></div>
+      <p id="detalle" class="muted" style="margin:0" aria-live="polite">Juega las 5 rondas para ver tu nivel.</p>
+      <h3 style="margin:.4rem 0 0">🏆 Tu top 5</h3>
+      <ol class="rank" id="rank"></ol>
+      <div class="row">
+        <button class="btn v" id="historia" type="button" disabled>📲 Compartir en historia</button>
+        <button class="btn ghost" id="retar" type="button" disabled>🔗 Retar a un amigo</button>
+        <button class="btn ghost" id="otra" type="button">🔁 Jugar otra vez</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
