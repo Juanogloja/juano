@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de Bios para Instagram (150 caracteres) · Bio Perfecta · Juano Labs</title>
+<meta name="description" content="Genera bios de Instagram en segundos: elige tu nicho, tono y ciudad y obtén 6 opciones de máximo 150 caracteres con vista previa de perfil. Gratis y sin subir datos.">
+<meta property="og:title" content="Bio Perfecta 🪄 · Generador de bios para Instagram">
+<meta property="og:description" content="Tu bio de IG en 10 segundos: 6 opciones de hasta 150 caracteres, con vista previa de perfil y para compartir en historias.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪄</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/bio-perfecta/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+label{font-weight:800;display:block;margin-bottom:.35rem}
+input,select{width:100%;min-height:46px;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit}
+input:focus-visible,select:focus-visible,.bio:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.bios{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.bio{border:1px solid var(--line);border-radius:14px;padding:.8rem;background:var(--card2);display:grid;gap:.5rem}
+.bio.sel{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink) inset}
+.bio p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bio small{color:var(--muted)}.bio small.mal{color:#ff5470}
+.perfil{background:#fff;color:#111;border-radius:16px;padding:1rem;max-width:420px;margin:0 auto;width:100%;font:14px/1.4 system-ui}
+.perfil .top{display:flex;align-items:center;gap:.9rem;margin-bottom:.6rem}
+.perfil .av{width:64px;height:64px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);flex:none}
+.perfil .nums{display:flex;gap:1rem;text-align:center;font-size:12px}.perfil .nums b{display:block;font-size:15px}
+.perfil .nom{font-weight:700}.perfil .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.perfil .lnk{color:#00376b;font-weight:600}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/bio-perfecta">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Tu primera impresión</span>
+    <h1>Una bio que hace <span class="g">seguir</span> en 3 segundos.</h1>
+    <p class="lead">Cuéntanos a qué te dedicas y genera 6 bios de máximo 150 caracteres, listas para copiar. Todo ocurre en tu navegador.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Cuéntanos de ti</h2>
+      <div><label for="nicho">Tu nicho</label>
+      <select id="nicho"></select></div>
+      <div><label for="que">¿Qué ofreces? <span class="muted">(opcional)</span></label>
+      <input id="que" maxlength="40" placeholder="Ej: recetas de 10 minutos" autocomplete="off"></div>
+      <div><label for="ciudad">Ciudad o país <span class="muted">(opcional)</span></label>
+      <input id="ciudad" maxlength="25" placeholder="Ej: Quito" autocomplete="off"></div>
+      <div><label for="tono">Tono</label>
+      <select id="tono"><option value="cercano">Cercano 😊</option><option value="pro">Profesional 💼</option><option value="divertido">Divertido 😜</option><option value="minimal">Minimalista ✨</option></select></div>
+      <div><label for="cta">Llamada a la acción</label>
+      <select id="cta"><option value="👇 Escríbeme">Escríbeme</option><option value="👇 Mi link aquí">Mi link aquí</option><option value="👇 Reserva ya">Reserva ya</option><option value="🎁 Descarga gratis">Descarga gratis</option><option value="">Sin llamada a la acción</option></select></div>
+      <button class="btn p big" id="gen" type="button">🪄 Generar bios</button>
+    </section>
+    <section class="card stack" aria-labelledby="t2">
+      <h2 id="t2">2. Elige tu favorita</h2>
+      <ul class="bios" id="lista" aria-live="polite"><li class="muted">Pulsa «Generar bios» para ver tus opciones.</li></ul>
+      <div class="perfil" aria-label="Vista previa del perfil">
+        <div class="top"><span class="av" aria-hidden="true"></span>
+          <div class="nums"><div><b>128</b>posts</div><div><b>12,4 mil</b>seguidores</div><div><b>310</b>seguidos</div></div></div>
+        <div class="nom">tu_cuenta</div>
+        <div class="txt" id="prev">Elige una bio para verla aquí.</div>
+      </div>
+      <div class="row">
+        <button class="btn v" id="historia" type="button" disabled>📲 Compartir en historia</button>
+        <button class="btn ghost" id="copiar" type="button" disabled>📋 Copiar bio</button>
+        <button class="btn ghost" id="reto" type="button" disabled>🔗 Compartir esta herramienta</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

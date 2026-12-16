@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/bio-perfecta/",
+      "emoji": "🪄",
+      "name": "Bio Perfecta",
+      "desc": "Genera 6 bios de Instagram de máximo 150 caracteres según tu nicho y tono, con vista previa de perfil.",
+      "tags": [
+        "instagram",
+        "bio",
+        "creadores"
+      ],
+      "fecha": "2026-12-16"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/reflejos-100/",
       "emoji": "⚡",
       "name": "Reflejos 100",

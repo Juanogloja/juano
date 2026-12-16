@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 🪄 | [Bio Perfecta](https://juanogloja.github.io/juano/bio-perfecta/) | Generador de bios de IG de 150 caracteres con vista previa de perfil. | [código](https://github.com/Juanogloja/juano/tree/main/bio-perfecta) |
 | ⚡ | [Reflejos 100](https://juanogloja.github.io/juano/reflejos-100/) | Test de reflejos en 5 rondas con ranking local y reto compartible. | [código](https://github.com/Juanogloja/juano/tree/main/reflejos-100) |
 | 📈 | [Calculadora de Engagement](https://juanogloja.github.io/juano/calculadora-engagement/) | Tasa de interacción de tu IG con guardados y compartidos, comparada con tu tamaño de cuenta. | [código](https://github.com/Juanogloja/juano/tree/main/calculadora-engagement) |
 | ✍️ | [Caption Perfecto](https://juanogloja.github.io/juano/caption-perfecto/) | Contador de caracteres con vista previa del «más…» y nota 0–100 para tu caption de IG. | [código](https://github.com/Juanogloja/juano/tree/main/caption-perfecto) |
