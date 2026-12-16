@@ -2,6 +2,10 @@
 /* Juano Labs hub · @diegx_xd_gl */
 const $ = id => document.getElementById(id);
 const SITE = 'https://juanogloja.github.io/';
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('jl-favs') || '[]'); } catch (e) { favs = []; }
+const guardarFavs = () => { try { localStorage.setItem('jl-favs', JSON.stringify(favs)); } catch (e) {} };
+const clave = p => p.url || p.repo;
 let proyectos = [], filtro = 'todos', busca = '', estrellas = {};
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -10,28 +14,34 @@ const esNuevo = f => f && (Date.now() - new Date(f + 'T00:00:00').getTime()) < 3
 
 function pintar() {
   const q = norm(busca).trim();
-  const lista = proyectos.filter(p => (filtro === 'todos' || (filtro === 'nuevos' ? esNuevo(p.fecha) : (p.tags || []).includes(filtro))) &&
+  const lista = proyectos.filter(p => (filtro === 'todos' || (filtro === 'guardados' ? favs.includes(clave(p)) : filtro === 'nuevos' ? esNuevo(p.fecha) : (p.tags || []).includes(filtro))) &&
     (!q || norm([p.name, p.desc, ...(p.tags || [])].join(' ')).includes(q)));
   $('cuenta').textContent = lista.length + (lista.length === 1 ? ' proyecto' : ' proyectos');
-  if (!lista.length) { $('grid').replaceChildren(el('p', 'vacio', 'No encontré nada con eso 🤔 Prueba otra palabra o quita el filtro.')); return; }
+  if (!lista.length) { $('grid').replaceChildren(el('p', 'vacio', filtro === 'guardados' && !q ? 'Aún no guardaste ninguno. Pulsa el ♡ de un proyecto para tenerlo a mano 💜' : 'No encontré nada con eso 🤔 Prueba otra palabra o quita el filtro.')); return; }
   $('grid').replaceChildren(...lista.map(p => {
     const a = el('article', 'p');
     if (esNuevo(p.fecha)) a.append(el('span', 'new', 'NUEVO'));
     a.append(el('div', 'e', p.emoji || '✨'), el('h3', '', p.name), el('p', '', p.desc));
     const tags = el('div', 'tags'); (p.tags || []).forEach(t => tags.append(el('span', '', '#' + t))); a.append(tags);
     if (estrellas[p.repo] != null) a.append(el('span', 'stars', '★ ' + estrellas[p.repo]));
+    const on = favs.includes(clave(p));
+    const fav = el('button', 'btn sm ghost fav', on ? '♥' : '♡'); fav.type = 'button';
+    fav.setAttribute('aria-pressed', String(on)); fav.setAttribute('aria-label', (on ? 'Quitar de guardados: ' : 'Guardar: ') + p.name);
+    fav.onclick = () => { favs = on ? favs.filter(x => x !== clave(p)) : [...favs, clave(p)]; guardarFavs(); if (window.JL && JL.toast) JL.toast(on ? 'Quitado de guardados' : '♥ Guardado en tu lista'); filtros(); pintar(); };
+    const comp = el('button', 'btn sm ghost', '🔗'); comp.type = 'button'; comp.setAttribute('aria-label', 'Compartir ' + p.name);
+    comp.onclick = () => { if (window.JL && JL.share) JL.share({ title: p.name, text: p.emoji + ' ' + p.name + ' · ' + p.desc, url: p.url || SITE + p.repo + '/' }); };
     const act = el('div', 'act');
     const abrir = el('a', 'btn p sm', 'Abrir →'); abrir.href = p.url || SITE + p.repo + '/';
     const gh = el('a', 'btn sm ghost', '★ Estrella'); gh.href = 'https://github.com/Juanogloja/' + p.repo; gh.target = '_blank'; gh.rel = 'noopener';
-    act.append(abrir, gh); a.append(act);
+    act.append(abrir, gh, fav, comp); a.append(act);
     return a;
   }));
   $('nProy').textContent = proyectos.length;
 }
 function filtros() {
-  const tags = ['todos', 'nuevos', ...new Set(proyectos.flatMap(p => p.tags || []))];
+  const tags = ['todos', 'nuevos', ...(favs.length ? ['guardados'] : []), ...new Set(proyectos.flatMap(p => p.tags || []))];
   $('filtros').replaceChildren(...tags.map(t => {
-    const b = el('button', 'chip', t === 'todos' ? 'Todos' : t === 'nuevos' ? '🆕 Nuevos' : '#' + t); b.type = 'button';
+    const b = el('button', 'chip', t === 'todos' ? 'Todos' : t === 'nuevos' ? '🆕 Nuevos' : t === 'guardados' ? '♥ Guardados (' + favs.length + ')' : '#' + t); b.type = 'button';
     b.setAttribute('aria-pressed', String(t === filtro)); b.onclick = () => { filtro = t; history.replaceState(null, '', t === 'todos' ? location.pathname : '#' + t); filtros(); pintar(); }; return b;
   }));
 }
@@ -45,7 +55,7 @@ $('q').addEventListener('input', e => { busca = e.target.value; pintar(); });
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   proyectos = (d.projects || []).slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h && (h === 'nuevos' || proyectos.some(p => (p.tags || []).includes(h)))) filtro = h;
+  if (h && (h === 'nuevos' || (h === 'guardados' && favs.length) || proyectos.some(p => (p.tags || []).includes(h)))) filtro = h;
   filtros(); pintar();
   return fetch('https://api.github.com/users/Juanogloja/repos?per_page=100');
 }).then(r => (r && r.ok ? r.json() : [])).then(repos => {
