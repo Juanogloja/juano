@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/tipo-creador/",
+      "emoji": "🧬",
+      "name": "Tipo de Creador",
+      "desc": "Test de 8 preguntas: descubre tu estilo como creador, tu punto ciego y reta a tus amigos.",
+      "tags": [
+        "test",
+        "creadores",
+        "compartir"
+      ],
+      "fecha": "2026-12-17"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/bio-perfecta/",
       "emoji": "🪄",
       "name": "Bio Perfecta",

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test: ¿Qué tipo de creador de contenido eres? · Tipo de Creador · Juano Labs</title>
+<meta name="description" content="Test gratis de 8 preguntas para descubrir tu estilo como creador de contenido en Instagram y TikTok: director, estético, showman, maestro, viral o conector. Comparte tu resultado en historias.">
+<meta property="og:title" content="Tipo de Creador 🧬 · ¿Qué creador eres?">
+<meta property="og:description" content="8 preguntas, 6 tipos de creador. Descubre tu superpoder, tu punto ciego y reta a tus amigos a hacer el test.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/tipo-creador/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/tipo-creador/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem}
+.barra{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--grad);transition:width .35s}
+.opts{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.opt{width:100%;text-align:left;padding:.9rem 1rem;min-height:56px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--pink);transform:translateY(-2px)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#pregunta{font-size:clamp(1.25rem,4.5vw,1.7rem);letter-spacing:-.03em;margin:.4rem 0 1rem}
+.res-emo{font-size:5rem;line-height:1;text-align:center}
+.res h2{text-align:center;margin:.3rem 0;font-size:clamp(1.7rem,6vw,2.4rem);letter-spacing:-.04em}
+.res .tag{text-align:center;color:var(--muted);margin:0 0 1rem}
+.ficha{display:grid;gap:.6rem}
+.ficha div{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;background:var(--card2)}
+.ficha b{display:block;font:800 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.2rem}
+.pcts{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.pcts li{display:grid;grid-template-columns:7.5rem 1fr 2.6rem;gap:.6rem;align-items:center;font-size:.85rem;font-weight:700}
+.pcts .b{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.pcts .b i{display:block;height:100%;background:var(--grad)}
+.pcts li.top .b i{background:var(--grad2)}
+.herr a{display:inline-block;margin:.2rem .3rem .2rem 0}
+.reto{border:1px dashed var(--pink);border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem;background:var(--card2)}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/tipo-creador">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Test para creadores</span>
+    <h1>¿Qué tipo de <span class="g">creador</span> eres?</h1>
+    <p class="lead">8 preguntas rápidas, 6 tipos de creador. Descubre tu superpoder, tu punto ciego y qué herramientas te ayudan más. Sin registro y sin subir datos.</p>
+  </section>
+
+  <section class="card stack" id="intro" aria-labelledby="ti">
+    <h2 id="ti">Responde sin pensarlo mucho</h2>
+    <div class="reto" id="reto" hidden><b id="retoTxt"></b></div>
+    <p class="muted">Tarda menos de un minuto. Al final podrás compartir tu resultado en una historia de Instagram y retar a tus amigos.</p>
+    <div class="row"><button class="btn p big" id="empezar" type="button">🧬 Empezar el test</button></div>
+  </section>
+
+  <section class="card stack" id="quiz" hidden aria-labelledby="pregunta">
+    <div class="q-top"><span class="pill" id="prog">1 / 8</span><button class="btn sm ghost" id="atras" type="button">← Atrás</button></div>
+    <div class="barra" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pb"><i id="pbi"></i></div>
+    <h2 id="pregunta" tabindex="-1"></h2>
+    <ul class="opts" id="opts"></ul>
+  </section>
+
+  <section class="card stack res" id="res" hidden aria-labelledby="rt" aria-live="polite">
+    <div class="res-emo" id="rEmo" aria-hidden="true"></div>
+    <p class="tag" id="rKick">Tu tipo de creador es</p>
+    <h2 id="rt" tabindex="-1"></h2>
+    <p class="tag" id="rLema"></p>
+    <div class="ficha">
+      <div><b>💪 Tu superpoder</b><span id="rFuerza"></span></div>
+      <div><b>🙈 Tu punto ciego</b><span id="rCiego"></span></div>
+      <div><b>🎯 Tu próxima jugada</b><span id="rConsejo"></span></div>
+      <div class="herr"><b>🧰 Herramientas para ti</b><span id="rHerr"></span></div>
+    </div>
+    <h3>Tu mezcla</h3>
+    <ul class="pcts" id="rPct"></ul>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn p" id="retar" type="button">🔗 Retar a un amigo</button>
+      <button class="btn ghost" id="otra" type="button">↺ Repetir</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
