@@ -51,12 +51,28 @@ $('sorpresa').addEventListener('click', () => {
   if (window.JL && JL.toast) JL.toast('🎲 Te tocó: ' + p.name);
   setTimeout(() => { location.href = p.url || SITE + p.repo + '/'; }, 700);
 });
+function destacado() {
+  const p = proyectos[0], s = $('hoy'); if (!p || !s) return;
+  const t = el('div', 't'), h2 = el('h2', '', p.name); h2.id = 'hoyT';
+  t.append(el('small', '', esNuevo(p.fecha) ? '🆕 Proyecto de hoy' : '⭐ Último proyecto'), h2, el('p', '', p.desc));
+  const a = el('a', 'btn p big', 'Probarlo ahora →'); a.href = p.url || SITE + p.repo + '/';
+  s.replaceChildren(el('div', 'e', p.emoji || '✨'), t, a); s.hidden = false;
+}
+// Mantiene el ItemList de datos estructurados al día con projects.json
+function jsonld() {
+  const s = document.querySelector('script[type="application/ld+json"]'); if (!s) return;
+  try {
+    const d = JSON.parse(s.textContent), lista = (d['@graph'] || []).find(x => x['@type'] === 'ItemList'); if (!lista) return;
+    lista.itemListElement = proyectos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url || SITE + p.repo + '/' }));
+    s.textContent = JSON.stringify(d);
+  } catch (e) {}
+}
 $('q').addEventListener('input', e => { busca = e.target.value; pintar(); });
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   proyectos = (d.projects || []).slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && (h === 'nuevos' || (h === 'guardados' && favs.length) || proyectos.some(p => (p.tags || []).includes(h)))) filtro = h;
-  filtros(); pintar();
+  filtros(); pintar(); destacado(); jsonld();
   return fetch('https://api.github.com/users/Juanogloja/repos?per_page=100');
 }).then(r => (r && r.ok ? r.json() : [])).then(repos => {
   let total = 0; repos.forEach(r => { estrellas[r.name] = r.stargazers_count; total += r.stargazers_count; });
