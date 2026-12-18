@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/hashtag-mix/",
+      "emoji": "#️⃣",
+      "name": "Hashtag Mix",
+      "desc": "Hashtags por nicho: mezcla amplios, medianos y locales, quita los que no quieras y copia el set listo.",
+      "tags": [
+        "instagram",
+        "hashtags",
+        "creadores"
+      ],
+      "fecha": "2026-12-18"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/tipo-creador/",
       "emoji": "🧬",
       "name": "Tipo de Creador",

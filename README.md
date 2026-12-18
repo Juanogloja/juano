@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| #️⃣ | [Hashtag Mix](https://juanogloja.github.io/juano/hashtag-mix/) | Hashtags por nicho: mezcla amplios, medianos y locales y copia el set. | [código](https://github.com/Juanogloja/juano/tree/main/hashtag-mix) |
 | 🧬 | [Tipo de Creador](https://juanogloja.github.io/juano/tipo-creador/) | Test de 8 preguntas: tu tipo de creador, superpoder y punto ciego, con reto para amigos. | [código](https://github.com/Juanogloja/juano/tree/main/tipo-creador) |
 | 🪄 | [Bio Perfecta](https://juanogloja.github.io/juano/bio-perfecta/) | Generador de bios de IG de 150 caracteres con vista previa de perfil. | [código](https://github.com/Juanogloja/juano/tree/main/bio-perfecta) |
 | ⚡ | [Reflejos 100](https://juanogloja.github.io/juano/reflejos-100/) | Test de reflejos en 5 rondas con ranking local y reto compartible. | [código](https://github.com/Juanogloja/juano/tree/main/reflejos-100) |

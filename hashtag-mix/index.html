@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de hashtags para Instagram por nicho · Hashtag Mix · Juano Labs</title>
+<meta name="description" content="Generador gratis de hashtags para Instagram y TikTok por nicho: mezcla amplios, medianos y de nicho, añade tu ciudad o país y copia el set listo. Comparte en historias.">
+<meta property="og:title" content="Hashtag Mix #️⃣ · Hashtags por nicho para Instagram">
+<meta property="og:description" content="Elige tu nicho y obtén una mezcla equilibrada de hashtags amplios, medianos y de nicho. Copia y publica.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/hashtag-mix/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>#️⃣</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/hashtag-mix/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.nichos{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.nicho{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.nicho:hover{border-color:var(--pink)}
+.nicho[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.nicho:focus-visible,.tag:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input,.f select{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.tag{display:inline-flex;gap:.4rem;align-items:center;padding:.5rem .8rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:700 .95rem var(--mono,monospace);cursor:pointer}
+.tag[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.tag small{font:800 .6rem system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tag.t1{border-color:#ff3d81}.tag.t2{border-color:#ffa53b}.tag.t3{border-color:#8b5cff}
+.caja{white-space:pre-wrap;word-break:break-word;border:1px dashed var(--pink);border-radius:14px;padding:.9rem 1rem;background:var(--card2);font:600 .95rem/1.5 var(--mono,monospace)}
+.cuenta{font-weight:800}.cuenta.mal{color:#ff6b6b}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/hashtag-mix">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Alcance sin spam</span>
+    <h1>Hashtags que sí <span class="g">te mueven</span></h1>
+    <p class="lead">Elige tu nicho y recibe una mezcla equilibrada: pocos amplios, varios medianos y de nicho, más tu ciudad. Toca para quitar los que no te sirvan y copia el set.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="h1n">
+    <h2 id="h1n">1 · Tu nicho</h2>
+    <ul class="nichos" id="nichos"></ul>
+    <div class="grid2">
+      <label class="f">2 · Tu ciudad o país (opcional)<input id="lugar" type="text" maxlength="30" placeholder="Quito, Guayaquil, Ecuador…" autocomplete="off"></label>
+      <label class="f">3 · Cuántos hashtags
+        <select id="cant"><option value="5">5 (enfocado)</option><option value="8" selected>8 (equilibrado)</option><option value="12">12</option><option value="20">20</option></select>
+      </label>
+    </div>
+    <div class="row"><button class="btn p big" id="gen" type="button">🔀 Mezclar hashtags</button></div>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="h2n" aria-live="polite" hidden>
+    <h2 id="h2n">Tu set</h2>
+    <p class="muted">Toca un hashtag para quitarlo o ponerlo. <span style="color:#ff3d81">■</span> amplio · <span style="color:#ffa53b">■</span> mediano · <span style="color:#8b5cff">■</span> de nicho/local</p>
+    <ul class="tags" id="tags"></ul>
+    <div class="caja" id="caja" aria-label="Texto para copiar"></div>
+    <p class="cuenta" id="cuenta"></p>
+    <div class="row">
+      <button class="btn p" id="copiar" type="button">📋 Copiar hashtags</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir nicho</button>
+    </div>
+    <p class="muted">Consejo: usa de 3 a 8 hashtags relevantes al tema de tu post; la relevancia pesa más que la cantidad. Rota los sets entre publicaciones.</p>
+  </section>
+</main>
+</body>
+</html>
