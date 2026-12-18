@@ -39,4 +39,6 @@ Todo es HTML, CSS y JavaScript puro, funciona en el navegador y no sube tus dato
 
 ⭐ Dale estrella a los repos que te gusten y sígueme en **[Instagram @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** para ver el proyecto de mañana.
 
+📡 Suscríbete a las novedades por RSS: [feed.xml](https://juanogloja.github.io/juano/feed.xml)
+
 <sub>`projects.json` alimenta esta página y el carrusel “Más proyectos” de cada app.</sub>
