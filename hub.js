@@ -78,3 +78,6 @@ fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   let total = 0; repos.forEach(r => { estrellas[r.name] = r.stargazers_count; total += r.stargazers_count; });
   $('nStars').textContent = '★ ' + total; pintar();
 }).catch(() => {});
+
+// PWA: instalable y disponible sin conexión
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
