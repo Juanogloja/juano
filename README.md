@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| ⏳ | [Cuenta Regresiva](https://juanogloja.github.io/juano/cuenta-regresiva/) | Contador en vivo para lanzamientos, directos y sorteos, con enlace y imagen para historias. | [código](https://github.com/Juanogloja/juano/tree/main/cuenta-regresiva) |
 | #️⃣ | [Hashtag Mix](https://juanogloja.github.io/juano/hashtag-mix/) | Hashtags por nicho: mezcla amplios, medianos y locales y copia el set. | [código](https://github.com/Juanogloja/juano/tree/main/hashtag-mix) |
 | 🧬 | [Tipo de Creador](https://juanogloja.github.io/juano/tipo-creador/) | Test de 8 preguntas: tu tipo de creador, superpoder y punto ciego, con reto para amigos. | [código](https://github.com/Juanogloja/juano/tree/main/tipo-creador) |
 | 🪄 | [Bio Perfecta](https://juanogloja.github.io/juano/bio-perfecta/) | Generador de bios de IG de 150 caracteres con vista previa de perfil. | [código](https://github.com/Juanogloja/juano/tree/main/bio-perfecta) |

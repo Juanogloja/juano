@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuenta Regresiva · Contador para lanzamientos, directos y sorteos · Juano Labs</title>
+<meta name="description" content="Crea una cuenta regresiva en vivo para tu lanzamiento, directo o sorteo de Instagram. Comparte el enlace o una imagen para historias. Gratis, sin registro y sin subir datos.">
+<meta property="og:title" content="Cuenta Regresiva ⏳ · Para lanzamientos, directos y sorteos">
+<meta property="og:description" content="Pon fecha y hora, comparte el contador en vivo con un enlace o en tus historias de IG. Gratis y en tu navegador.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/cuenta-regresiva/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center}
+.reloj div{border:1px solid var(--line2);border-radius:16px;padding:.9rem .2rem;background:rgba(0,0,0,.3)}
+.reloj b{display:block;font:900 clamp(1.9rem,9vw,3rem)/1 system-ui;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.reloj span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.evento{font:900 clamp(1.4rem,6vw,2rem)/1.15 system-ui;margin:0;text-align:center;overflow-wrap:anywhere}
+.cuando{text-align:center;margin:0}
+.fin .reloj b{color:#3ddc97}
+.reto{border:1px dashed var(--line2);border-radius:14px;padding:.7rem .9rem}
+.in:focus-visible,.chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/cuenta-regresiva">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Contador en vivo</span>
+    <h1>Haz crecer la <span class="g">expectativa</span> de tu lanzamiento</h1>
+    <p class="lead">Elige qué esperas, pon fecha y hora, y comparte la cuenta regresiva con un enlace en vivo o como imagen para tus historias de Instagram. Todo ocurre en tu navegador.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1. Configura</h2>
+      <div>
+        <span class="l" id="ltipo">Tipo de evento</span>
+        <div class="chips" id="tipos" role="group" aria-labelledby="ltipo"></div>
+      </div>
+      <div>
+        <label class="l" for="nombre">Nombre del evento</label>
+        <input class="in" id="nombre" maxlength="60" autocomplete="off" value="Mi lanzamiento">
+      </div>
+      <div>
+        <label class="l" for="cuando">Fecha y hora (tu zona horaria)</label>
+        <input class="in" id="cuando" type="datetime-local">
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="b1h" type="button">En 1 hora</button>
+        <button class="btn ghost" id="b1d" type="button">Mañana</button>
+        <button class="btn ghost" id="b7d" type="button">En 7 días</button>
+      </div>
+      <p class="muted" id="err" role="alert" style="margin:0;font-size:.85rem"></p>
+    </section>
+    <section class="card stack" id="vista" aria-labelledby="t2">
+      <h2 id="t2">2. Tu cuenta regresiva</h2>
+      <div class="reto" id="reto" hidden></div>
+      <p class="evento" id="titulo"></p>
+      <div class="reloj" id="reloj" role="timer" aria-label="Tiempo restante">
+        <div><b id="d">0</b><span>días</span></div>
+        <div><b id="h">00</b><span>horas</span></div>
+        <div><b id="m">00</b><span>min</span></div>
+        <div><b id="s">00</b><span>seg</span></div>
+      </div>
+      <p class="muted cuando" id="fecha"></p>
+      <p id="aviso" class="sr" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn ghost" id="enlace" type="button">🔗 Compartir enlace en vivo</button>
+        <button class="btn ghost" id="texto" type="button">📋 Copiar texto</button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:0">El enlace guarda la fecha dentro de la URL: quien lo abra verá el contador correcto en su propia zona horaria. No se sube nada.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

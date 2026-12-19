@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/cuenta-regresiva/",
+      "emoji": "⏳",
+      "name": "Cuenta Regresiva",
+      "desc": "Contador en vivo para lanzamientos, directos y sorteos: comparte el enlace o una imagen para tus historias.",
+      "tags": [
+        "instagram",
+        "lanzamientos",
+        "compartir"
+      ],
+      "fecha": "2026-12-19"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/hashtag-mix/",
       "emoji": "#️⃣",
       "name": "Hashtag Mix",
