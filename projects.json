@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/ganchos-3s/",
+      "emoji": "🪝",
+      "name": "Ganchos 3s",
+      "desc": "Frases para los primeros 3 segundos de tu reel con 6 fórmulas: copia, guarda favoritas y comparte.",
+      "tags": [
+        "reels",
+        "contenido",
+        "compartir"
+      ],
+      "fecha": "2026-12-22"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/cuenta-regresiva/",
       "emoji": "⏳",
       "name": "Cuenta Regresiva",

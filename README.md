@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 🪝 | [Ganchos 3s](https://juanogloja.github.io/juano/ganchos-3s/) | Frases para los primeros 3 segundos de tu reel con 6 fórmulas; guarda favoritas y comparte. | [código](https://github.com/Juanogloja/juano/tree/main/ganchos-3s) |
 | ⏳ | [Cuenta Regresiva](https://juanogloja.github.io/juano/cuenta-regresiva/) | Contador en vivo para lanzamientos, directos y sorteos, con enlace y imagen para historias. | [código](https://github.com/Juanogloja/juano/tree/main/cuenta-regresiva) |
 | #️⃣ | [Hashtag Mix](https://juanogloja.github.io/juano/hashtag-mix/) | Hashtags por nicho: mezcla amplios, medianos y locales y copia el set. | [código](https://github.com/Juanogloja/juano/tree/main/hashtag-mix) |
 | 🧬 | [Tipo de Creador](https://juanogloja.github.io/juano/tipo-creador/) | Test de 8 preguntas: tu tipo de creador, superpoder y punto ciego, con reto para amigos. | [código](https://github.com/Juanogloja/juano/tree/main/tipo-creador) |

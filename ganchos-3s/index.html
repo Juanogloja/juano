@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de ganchos para reels (primeros 3 segundos) · Ganchos 3s · Juano Labs</title>
+<meta name="description" content="Generador gratis de ganchos para reels y TikTok: escribe tu tema y obtén frases para los primeros 3 segundos con 6 fórmulas (curiosidad, error, número, contraste, reto, secreto). Copia y comparte en historias.">
+<meta property="og:title" content="Ganchos 3s 🪝 · Frases para los primeros 3 segundos de tu reel">
+<meta property="og:description" content="Escribe tu tema y recibe ganchos listos para tus reels. Elige fórmulas, guarda tus favoritos y compártelos.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/ganchos-3s/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪝</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/ganchos-3s/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.chip:focus-visible,.gancho:focus-visible,.fav:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.lista{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.4rem .5rem .4rem .9rem}
+.gancho{background:none;border:0;color:var(--text);font:700 1rem/1.35 inherit;text-align:left;padding:.5rem 0;cursor:pointer}
+.gancho small{display:block;font:800 .62rem system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.fav{min-width:44px;min-height:44px;border-radius:12px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--dim)}
+.fav[aria-pressed=true]{color:#ff3d81}
+.item.sel{border-color:var(--pink)}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/ganchos-3s">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Retención desde el segundo 1</span>
+    <h1>Ganchos que frenan <span class="g">el scroll</span></h1>
+    <p class="lead">Escribe de qué trata tu reel y recibe frases para los primeros 3 segundos con 6 fórmulas probadas. Toca una para copiarla, guarda tus favoritas con ♥ y compártelas.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="h1n">
+    <h2 id="h1n">1 · Tu tema</h2>
+    <label class="f">¿De qué trata tu reel? (2 a 5 palabras)
+      <input id="tema" type="text" maxlength="40" placeholder="ej: editar videos con el celular" autocomplete="off">
+    </label>
+    <h2 id="h2n">2 · Fórmulas</h2>
+    <ul class="chips" id="formulas" aria-labelledby="h2n"></ul>
+    <div class="row"><button class="btn p big" id="gen" type="button">🪝 Generar ganchos</button></div>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="h3n" hidden>
+    <h2 id="h3n">Tus ganchos</h2>
+    <p class="muted">Toca la frase para copiarla. ♥ la guarda en tu navegador. Léela en voz alta: debe caber en 3 segundos.</p>
+    <ul class="lista" id="lista" aria-live="polite"></ul>
+    <div class="row">
+      <button class="btn p" id="otra" type="button">🔀 Otra tanda</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir tema</button>
+    </div>
+  </section>
+
+  <section class="card stack" id="favs" aria-labelledby="h4n" hidden>
+    <h2 id="h4n">♥ Mis favoritos</h2>
+    <ul class="lista" id="listafav"></ul>
+    <div class="row"><button class="btn ghost" id="copfav" type="button">📋 Copiar todos</button></div>
+  </section>
+</main>
+</body>
+</html>
