@@ -79,5 +79,22 @@ fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   $('nStars').textContent = '★ ' + total; pintar();
 }).catch(() => {});
 
+// Compartir el hub en una historia de IG: tarjeta 1080x1920 con los 4 proyectos más nuevos
+const histBtn = $('hist');
+if (histBtn) histBtn.addEventListener('click', () => {
+  if (!proyectos.length || !window.JL) return;
+  const top = proyectos.slice(0, 4);
+  const card = JL.storyCard({
+    kicker: 'Juano Labs · gratis', emoji: '🧰', title: proyectos.length + ' herramientas para creadores',
+    draw: (ctx, b, h) => {
+      ctx.fillStyle = 'rgba(255,255,255,.1)'; h.rr(ctx, b.x, b.y, b.w, b.h, 40); ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '700 46px ' + h.F;
+      top.forEach((p, i) => ctx.fillText((p.emoji || '•') + '  ' + p.name, b.x + 50, b.y + 85 + i * 100));
+    },
+    drawH: 460, cta: 'Pruébalas gratis: juanogloja.github.io/juano'
+  });
+  JL.shareImage(card, 'juano-labs.png', 'Herramientas gratis para creadores 🧰 https://juanogloja.github.io/juano/');
+});
+
 // PWA: instalable y disponible sin conexión
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
