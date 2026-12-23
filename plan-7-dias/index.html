@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificador de contenido semanal para Instagram · Plan 7 Días · Juano Labs</title>
+<meta name="description" content="Calendario de contenido gratis: elige tu nicho y recibe un plan de 7 días para Instagram con reels, carruseles e historias. Marca lo publicado, copia el plan y compártelo en historias.">
+<meta property="og:title" content="Plan 7 Días 🗓️ · Tu semana de contenido para Instagram, lista en 1 clic">
+<meta property="og:description" content="Elige tu nicho y recibe 7 ideas de contenido con formato y hora sugerida. Marca lo publicado y comparte tu plan.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/plan-7-dias/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/plan-7-dias/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input,.f select{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.f select:focus-visible,.chip:focus-visible,.dia:focus-visible,.ok:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.plan{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.d{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.5rem .6rem .5rem .8rem}
+.d.hecho{opacity:.55}
+.d.hecho .idea{text-decoration:line-through}
+.n{font:900 .72rem system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:center;min-width:3.2rem}
+.n b{display:block;font-size:1.6rem;color:var(--text);letter-spacing:0}
+.dia{background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;padding:.3rem 0}
+.dia .fmt{display:block;font:800 .65rem system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.dia .idea{display:block;font-weight:700;line-height:1.35}
+.dia .hora{display:block;font-size:.78rem;color:var(--dim);margin-top:.15rem}
+.ok{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line2);background:none;color:var(--text);font-size:1.2rem;cursor:pointer}
+.ok[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.prog{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/plan-7-dias">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Constancia sin estrés</span>
+    <h1>Tu semana de contenido, <span class="g">lista en 1 clic</span></h1>
+    <p class="lead">Elige tu nicho y recibe un plan de 7 días con formato, idea y hora sugerida. Marca lo que ya publicaste, copia el plan o compártelo en tu historia.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="h1n">
+    <h2 id="h1n">1 · Tu nicho</h2>
+    <ul class="chips" id="nichos" aria-label="Nicho"></ul>
+    <div class="grid2">
+      <label class="f">Tu tema o marca (opcional)
+        <input id="tema" type="text" maxlength="30" placeholder="ej: mi cafetería" autocomplete="off">
+      </label>
+      <label class="f">Empieza el
+        <select id="inicio"></select>
+      </label>
+    </div>
+    <div class="row"><button class="btn p big" id="gen" type="button">🗓️ Armar mi semana</button></div>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="h2n" hidden>
+    <h2 id="h2n">Tu plan</h2>
+    <div class="prog" role="progressbar" aria-label="Publicaciones hechas" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="barra"><i id="rell"></i></div>
+    <p class="muted" id="estado" aria-live="polite"></p>
+    <ol class="plan" id="plan"></ol>
+    <div class="row">
+      <button class="btn p" id="otra" type="button">🔀 Otra versión</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar plan</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir nicho</button>
+    </div>
+    <p class="muted">Toca una idea para copiarla. ✓ marca lo publicado (se guarda solo en tu navegador).</p>
+  </section>
+</main>
+</body>
+</html>

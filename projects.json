@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/plan-7-dias/",
+      "emoji": "🗓️",
+      "name": "Plan 7 Días",
+      "desc": "Tu semana de contenido para Instagram en 1 clic: 7 ideas con formato y hora, marca lo publicado y comparte.",
+      "tags": [
+        "planificación",
+        "contenido",
+        "compartir"
+      ],
+      "fecha": "2026-12-23"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/ganchos-3s/",
       "emoji": "🪝",
       "name": "Ganchos 3s",
