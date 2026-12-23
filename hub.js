@@ -98,3 +98,14 @@ if (histBtn) histBtn.addEventListener('click', () => {
 
 // PWA: instalable y disponible sin conexión
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+// Botón «Instalar app»: aparece solo si el navegador permite instalar la PWA (Android/Chrome/Edge); en iPhone da la pista de «Añadir a inicio»
+(() => {
+  const b = $('instalar'); if (!b) return; let ev = null;
+  const instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (instalada) return;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = false; });
+  addEventListener('appinstalled', () => { b.hidden = true; ev = null; JL.toast('¡App instalada! 🎉'); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { b.hidden = false; b.addEventListener('click', () => { if (!ev) JL.toast('En Safari: Compartir → «Añadir a pantalla de inicio» 📲'); }); }
+  b.addEventListener('click', async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) { /* cancelado */ } ev = null; b.hidden = true; });
+})();
