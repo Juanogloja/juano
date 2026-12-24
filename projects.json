@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/cuanto-cobrar/",
+      "emoji": "💸",
+      "name": "Cuánto Cobrar",
+      "desc": "Calcula tu tarifa por reel, post o historias según seguidores, engagement, nicho y país, con mensaje listo para la marca.",
+      "tags": [
+        "monetización",
+        "creadores",
+        "compartir"
+      ],
+      "fecha": "2026-12-24"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/plan-7-dias/",
       "emoji": "🗓️",
       "name": "Plan 7 Días",

@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 💸 | [Cuánto Cobrar](https://juanogloja.github.io/juano/cuanto-cobrar/) | Calcula tu tarifa por reel, post o historias según seguidores, engagement, nicho y país, con mensaje para la marca. | [código](https://github.com/Juanogloja/juano/tree/main/cuanto-cobrar) |
 | 🗓️ | [Plan 7 Días](https://juanogloja.github.io/juano/plan-7-dias/) | Tu semana de contenido para IG: 7 ideas con formato y hora, marca lo publicado y comparte. | [código](https://github.com/Juanogloja/juano/tree/main/plan-7-dias) |
 | 🪝 | [Ganchos 3s](https://juanogloja.github.io/juano/ganchos-3s/) | Frases para los primeros 3 segundos de tu reel con 6 fórmulas; guarda favoritas y comparte. | [código](https://github.com/Juanogloja/juano/tree/main/ganchos-3s) |
 | ⏳ | [Cuenta Regresiva](https://juanogloja.github.io/juano/cuenta-regresiva/) | Contador en vivo para lanzamientos, directos y sorteos, con enlace y imagen para historias. | [código](https://github.com/Juanogloja/juano/tree/main/cuenta-regresiva) |
