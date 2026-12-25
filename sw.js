@@ -1,7 +1,16 @@
 /* Juano Labs · service worker: red primero, caché como respaldo (funciona sin conexión tras la primera visita) */
-const CACHE = 'jl-v1';
+const CACHE = 'jl-v2';
 const BASE = ['./', 'index.html', 'hub.js', 'projects.json', 'assets/jl.css', 'assets/jl.js', 'assets/icon-192.png'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())); });
+// Además de lo básico, guarda para uso sin conexión las 6 herramientas más nuevas de este sitio (index.html + app.js).
+async function extras(c) {
+  try {
+    const d = await (await fetch('projects.json', { cache: 'no-cache' })).json();
+    const rutas = (d.projects || []).map((p) => p.url || '').filter((u) => u.startsWith(self.registration.scope)).slice(0, 6)
+      .flatMap((u) => [u, u + 'app.js']);
+    await Promise.all(rutas.map((u) => c.add(u).catch(() => {})));
+  } catch (_) { /* sin red: se guardarán al visitarlas */ }
+}
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE).then(() => extras(c))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
