@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/meta-seguidores/",
+      "emoji": "🎯",
+      "name": "Meta de Seguidores",
+      "desc": "Descubre en qué fecha llegarás a tu meta de seguidores en IG: 3 escenarios, hitos, gráfica y tarjeta para historia.",
+      "tags": [
+        "crecimiento",
+        "instagram",
+        "compartir"
+      ],
+      "fecha": "2026-12-25"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/cuanto-cobrar/",
       "emoji": "💸",
       "name": "Cuánto Cobrar",

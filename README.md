@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 🎯 | [Meta de Seguidores](https://juanogloja.github.io/juano/meta-seguidores/) | Calcula la fecha en que llegas a tu meta de seguidores en IG, con 3 escenarios, hitos y tarjeta para historia. | [código](https://github.com/Juanogloja/juano/tree/main/meta-seguidores) |
 | 💸 | [Cuánto Cobrar](https://juanogloja.github.io/juano/cuanto-cobrar/) | Calcula tu tarifa por reel, post o historias según seguidores, engagement, nicho y país, con mensaje para la marca. | [código](https://github.com/Juanogloja/juano/tree/main/cuanto-cobrar) |
 | 🗓️ | [Plan 7 Días](https://juanogloja.github.io/juano/plan-7-dias/) | Tu semana de contenido para IG: 7 ideas con formato y hora, marca lo publicado y comparte. | [código](https://github.com/Juanogloja/juano/tree/main/plan-7-dias) |
 | 🪝 | [Ganchos 3s](https://juanogloja.github.io/juano/ganchos-3s/) | Frases para los primeros 3 segundos de tu reel con 6 fórmulas; guarda favoritas y comparte. | [código](https://github.com/Juanogloja/juano/tree/main/ganchos-3s) |
