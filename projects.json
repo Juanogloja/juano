@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/guion-reel/",
+      "emoji": "⏱️",
+      "name": "Guion a Reel",
+      "desc": "Pega tu guion y mira cuántos segundos dura hablado (15, 30, 60, 90 s), con consejos para recortar y teleprompter para grabar.",
+      "tags": [
+        "reels",
+        "guion",
+        "compartir"
+      ],
+      "fecha": "2026-12-26"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/meta-seguidores/",
       "emoji": "🎯",
       "name": "Meta de Seguidores",

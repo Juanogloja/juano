@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guion a Reel: ¿cuánto dura tu guion? Calculadora y teleprompter gratis · Juano Labs</title>
+<meta name="description" content="Pega tu guion y descubre cuántos segundos dura hablado. Calculadora de duración para reels y TikTok (15, 30, 60, 90 s) con teleprompter gratis para grabar sin equivocarte.">
+<meta property="og:title" content="Guion a Reel ⏱️ · ¿Cuánto dura tu guion?">
+<meta property="og:description" content="Pega tu guion, mira cuántos segundos dura y grábalo con teleprompter. Gratis y sin subir nada.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/guion-reel/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/guion-reel/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f textarea{min-height:200px;resize:vertical;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:.8rem;line-height:1.5}
+.f textarea:focus-visible,.chip:focus-visible,.f input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.tiempo{text-align:center;padding:.5rem}
+.tiempo .num{font:900 clamp(3rem,16vw,5.5rem)/1 system-ui;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tiempo .veredicto{font-weight:800;margin-top:.4rem}
+.barra{height:16px;border-radius:99px;background:var(--card2);border:1px solid var(--line2);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.barra.over i{background:var(--bad)}
+.stats{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:0;padding:0;list-style:none}
+.stats li{border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.7rem;text-align:center}
+.stats b{display:block;font-size:.78rem;color:var(--dim)}.stats strong{font-size:1.2rem}
+.rango{width:100%;accent-color:var(--pink);min-height:36px}
+#tele{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:grid;grid-template-rows:auto 1fr auto}
+#tele .tb{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:#111}
+#tele .txt{overflow:hidden;position:relative;padding:0 1.2rem}
+#tele .txt::before{content:"";position:absolute;left:0;right:0;top:38%;height:3px;background:rgba(255,61,129,.7);z-index:2}
+#tele .scroll{will-change:transform;font-weight:800;line-height:1.35;white-space:pre-wrap;padding-top:38vh;padding-bottom:70vh}
+#tele .tf{padding:.7rem 1rem;background:#111;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center}
+.pista{font-size:.9rem;color:var(--muted)}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/guion-reel">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Que tu reel no se pase de tiempo</span>
+    <h1>¿Cuánto dura <span class="g">tu guion?</span></h1>
+    <p class="lead">Pega lo que vas a decir y mira cuántos segundos dura hablado, si cabe en 15, 30, 60 o 90 segundos y cómo recortarlo. Luego grábalo con el teleprompter.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tu guion</h2>
+    <label class="f">Escribe o pega tu guion
+      <textarea id="guion" placeholder="Ej: Si grabas reels y siempre te pasas de tiempo, esto es para ti. Escribe tu guion, mide los segundos y recórtalo antes de grabar." spellcheck="true"></textarea>
+    </label>
+    <h2 id="t2">2 · Tu velocidad al hablar</h2>
+    <ul class="chips" id="vel" aria-labelledby="t2"></ul>
+    <h2 id="t3">3 · Límite del reel</h2>
+    <ul class="chips" id="lim" aria-labelledby="t3"></ul>
+    <p class="pista">Todo pasa en tu navegador: tu guion no se sube a ningún sitio.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t4">
+    <h2 id="t4">Resultado</h2>
+    <div class="tiempo" aria-live="polite">
+      <div class="num" id="seg">0 s</div>
+      <div class="veredicto" id="ver">Escribe tu guion para medirlo</div>
+    </div>
+    <div class="barra" id="barra" role="progressbar" aria-label="Uso del tiempo del reel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="rel"></i></div>
+    <ul class="stats" id="stats"></ul>
+    <p id="rec" class="lead"></p>
+    <div class="row">
+      <button class="btn p big" id="tele-btn" type="button">🎥 Abrir teleprompter</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="limpiar" type="button">🧹 Limpiar</button>
+    </div>
+  </section>
+</main>
+
+<div id="tele" role="dialog" aria-modal="true" aria-label="Teleprompter" hidden>
+  <div class="tb"><strong>🎥 Teleprompter</strong><button class="btn sm" id="t-cerrar" type="button">✕ Cerrar</button></div>
+  <div class="txt"><div class="scroll" id="t-txt"></div></div>
+  <div class="tf">
+    <button class="btn p" id="t-play" type="button">▶ Empezar</button>
+    <label class="pista">Tamaño <input class="rango" id="t-tam" type="range" min="24" max="72" value="40" aria-label="Tamaño de letra"></label>
+    <button class="btn sm ghost" id="t-esp" type="button" aria-pressed="false">↔ Espejo</button>
+  </div>
+</div>
+</body>
+</html>
