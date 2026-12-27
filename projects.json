@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/subtitulos-srt/",
+      "emoji": "💬",
+      "name": "Subtítulos SRT",
+      "desc": "Convierte tu guion en subtítulos .srt con tiempos para reels: líneas cortas, vista previa en vivo y descarga gratis.",
+      "tags": [
+        "reels",
+        "subtítulos",
+        "compartir"
+      ],
+      "fecha": "2026-12-27"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/guion-reel/",
       "emoji": "⏱️",
       "name": "Guion a Reel",

@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 💬 | [Subtítulos SRT](https://juanogloja.github.io/juano/subtitulos-srt/) | Convierte tu guion en subtítulos .srt con tiempos para reels, con vista previa en vivo. | [código](https://github.com/Juanogloja/juano/tree/main/subtitulos-srt) |
 | ⏱️ | [Guion a Reel](https://juanogloja.github.io/juano/guion-reel/) | Mide cuántos segundos dura tu guion hablado (15–90 s), te dice cuánto recortar y lo graba con teleprompter. | [código](https://github.com/Juanogloja/juano/tree/main/guion-reel) |
 | 🎯 | [Meta de Seguidores](https://juanogloja.github.io/juano/meta-seguidores/) | Calcula la fecha en que llegas a tu meta de seguidores en IG, con 3 escenarios, hitos y tarjeta para historia. | [código](https://github.com/Juanogloja/juano/tree/main/meta-seguidores) |
 | 💸 | [Cuánto Cobrar](https://juanogloja.github.io/juano/cuanto-cobrar/) | Calcula tu tarifa por reel, post o historias según seguidores, engagement, nicho y país, con mensaje para la marca. | [código](https://github.com/Juanogloja/juano/tree/main/cuanto-cobrar) |
