@@ -67,7 +67,17 @@ function jsonld() {
     s.textContent = JSON.stringify(d);
   } catch (e) {}
 }
-$('q').addEventListener('input', e => { busca = e.target.value; pintar(); });
+$('q').addEventListener('input', e => {
+  busca = e.target.value; pintar();
+  const u = new URL(location.href); if (busca.trim()) u.searchParams.set('q', busca.trim()); else u.searchParams.delete('q'); // enlace compartible: ?q=reels
+  history.replaceState(null, '', u);
+});
+// Atajo: «/» enfoca el buscador (como en GitHub), salvo que ya estés escribiendo
+addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
+  e.preventDefault(); $('q').focus();
+});
+{ const q0 = new URLSearchParams(location.search).get('q'); if (q0) { busca = q0.slice(0, 60); $('q').value = busca; } } // abre el hub ya filtrado con ?q=
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   proyectos = (d.projects || []).slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
   const h = decodeURIComponent(location.hash.slice(1));
