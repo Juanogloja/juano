@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/letras-bonitas/",
+      "emoji": "🔤",
+      "name": "Letras Bonitas",
+      "desc": "Convierte tu texto en 15 estilos de letra para la bio y captions de IG: negrita, gótica, burbujas y más. Toca para copiar.",
+      "tags": [
+        "bio",
+        "instagram",
+        "compartir"
+      ],
+      "fecha": "2026-12-28"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/subtitulos-srt/",
       "emoji": "💬",
       "name": "Subtítulos SRT",
