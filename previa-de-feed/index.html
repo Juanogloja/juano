@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Previa de Feed de Instagram: planifica tu cuadrícula y mide su armonía · Juano Labs</title>
+<meta name="description" content="Sube tus fotos, ordénalas en la cuadrícula de tu perfil de Instagram y mira tu nota de armonía de color de 0 a 100. Reordena, ordena por color y descarga la previa. Gratis y sin subir nada.">
+<meta property="og:title" content="Previa de Feed 🧩 · Planifica tu cuadrícula de Instagram">
+<meta property="og:description" content="Ordena tus fotos como se verán en tu perfil y descubre qué tan armónico es tu feed. Gratis, en tu navegador.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/previa-de-feed/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/previa-de-feed/">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.chip:focus-visible,.t:focus-visible,.drop:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.drop{display:grid;place-items:center;gap:.3rem;text-align:center;padding:1.4rem 1rem;border:2px dashed var(--line2);border-radius:16px;background:var(--card2);cursor:pointer;font-weight:700}
+.drop.on{border-color:var(--pink);background:rgba(255,61,129,.12)}
+.drop small{color:var(--muted);font-weight:500}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.perfil{max-width:420px;margin:0 auto;width:100%;background:#000;border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.perfil header{display:flex;align-items:center;gap:.7rem;padding:.8rem .9rem}
+.perfil .av{width:44px;height:44px;border-radius:50%;background:var(--grad);flex:none}
+.perfil b{font-size:.95rem}.perfil span{color:var(--dim);font-size:.78rem;display:block}
+.malla{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.t{position:relative;aspect-ratio:3/4;background:#15131f;overflow:hidden;border:0;padding:0;cursor:grab;color:#fff}
+.malla.r1 .t{aspect-ratio:1/1}.malla.r2 .t{aspect-ratio:4/5}
+.t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.t.sel{outline:3px solid var(--pink);outline-offset:-3px;z-index:1}
+.t.vacio{cursor:default;display:grid;place-items:center;color:var(--dim);font-size:1.4rem}
+.t.arr{opacity:.55}
+.t .n{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.65);border-radius:99px;font-size:.7rem;font-weight:800;padding:.1rem .45rem}
+.nota{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center}
+.nota .num{font-size:3.4rem;font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.barra{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}.barra i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}
+.pal{display:flex;height:28px;border-radius:10px;overflow:hidden;border:1px solid var(--line2)}.pal i{flex:1}
+.pista{font-size:.9rem;color:var(--muted)}
+.acc{display:flex;flex-wrap:wrap;gap:.5rem}
+.sr{position:absolute;left:-9999px}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/previa-de-feed">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Antes de publicar, míralo</span>
+    <h1>Previa de <span class="g">feed</span> de Instagram</h1>
+    <p class="lead">Arrastra tus fotos a la cuadrícula de tu perfil, ordénalas y mira qué tan armónico queda tu feed con una nota de 0 a 100. Todo pasa en tu celular: las fotos no se suben a ningún sitio.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1 · Tus fotos</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="arch" accept="image/*" multiple>
+        <span style="font-size:2rem" aria-hidden="true">🖼️</span>
+        <span>Toca para elegir fotos o suéltalas aquí</span>
+        <small>Hasta 15 fotos · la primera es tu publicación más nueva</small>
+      </label>
+      <h2 id="t2">2 · Formato de la cuadrícula</h2>
+      <ul class="chips" id="formato" aria-labelledby="t2"></ul>
+      <h2 id="t3">3 · Ordena</h2>
+      <div class="acc">
+        <button class="btn ghost sm" id="izq" type="button" disabled>← Antes</button>
+        <button class="btn ghost sm" id="der" type="button" disabled>Después →</button>
+        <button class="btn ghost sm" id="quitar" type="button" disabled>🗑️ Quitar</button>
+        <button class="btn ghost sm" id="porColor" type="button">🌈 Ordenar por color</button>
+        <button class="btn ghost sm" id="alterna" type="button">◐ Alternar claro/oscuro</button>
+        <button class="btn ghost sm" id="mezclar" type="button">🔀 Mezclar</button>
+        <button class="btn ghost sm" id="vaciar" type="button">🧹 Vaciar</button>
+      </div>
+      <p class="pista">Toca una foto para elegirla y muévela con los botones, o arrástrala a otra casilla. Con teclado: elige la foto y usa las flechas ← →.</p>
+    </section>
+
+    <section class="card stack" aria-labelledby="t4">
+      <h2 id="t4">Tu perfil</h2>
+      <div class="perfil">
+        <header><div class="av" aria-hidden="true"></div><div><b>@tu_usuario</b><span id="cuenta">0 publicaciones</span></div></header>
+        <div class="malla" id="malla" role="list" aria-label="Cuadrícula del perfil"></div>
+      </div>
+      <div class="nota" role="status" aria-live="polite">
+        <div class="num" id="num">–</div>
+        <div><b id="nivel">Sube al menos 3 fotos</b><p class="pista" id="cons" style="margin:.2rem 0 .5rem"></p><div class="barra"><i id="bar"></i></div></div>
+      </div>
+      <div class="pal" id="pal" aria-hidden="true"></div>
+      <div class="row">
+        <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn ghost" id="bajar" type="button">⬇️ Descargar previa</button>
+        <button class="btn ghost" id="enlace" type="button">🔗 Compartir herramienta</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

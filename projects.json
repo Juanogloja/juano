@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/previa-de-feed/",
+      "emoji": "🧩",
+      "name": "Previa de Feed",
+      "desc": "Ordena tus fotos en la cuadrícula de tu perfil de IG y mide su armonía de color de 0 a 100: ordena por color, descarga la previa y comparte.",
+      "tags": [
+        "feed",
+        "instagram",
+        "fotos"
+      ],
+      "fecha": "2026-12-29"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/letras-bonitas/",
       "emoji": "🔤",
       "name": "Letras Bonitas",
