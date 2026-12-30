@@ -52,3 +52,7 @@ Todo es HTML, CSS y JavaScript puro, funciona en el navegador y no sube tus dato
 📡 Suscríbete a las novedades por RSS: [feed.xml](https://juanogloja.github.io/juano/feed.xml)
 
 <sub>`projects.json` alimenta esta página y el carrusel “Más proyectos” de cada app.</sub>
+
+## Mantenimiento
+
+Tras añadir un proyecto a `projects.json`, ejecuta `python3 tools/sincronizar.py`: actualiza el JSON-LD y el `<noscript>` de `index.html` y completa `sitemap.xml`, para que buscadores y navegadores sin JS vean todos los proyectos.
