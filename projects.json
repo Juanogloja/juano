@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/portadas-destacadas/",
+      "emoji": "🔆",
+      "name": "Portadas de Destacadas",
+      "desc": "Crea portadas para tus destacadas de IG: emoji o letras, 10 fondos, set a juego y descarga PNG 1080x1920 con guía del círculo.",
+      "tags": [
+        "destacadas",
+        "instagram",
+        "diseño"
+      ],
+      "fecha": "2026-12-30"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/previa-de-feed/",
       "emoji": "🧩",
       "name": "Previa de Feed",

@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 🔆 | [Portadas de Destacadas](https://juanogloja.github.io/juano/portadas-destacadas/) | Crea portadas para tus destacadas de IG: emoji o letras, 10 fondos, set a juego y descarga PNG 1080x1920 con guía del círculo. | [código](https://github.com/Juanogloja/juano/tree/main/portadas-destacadas) |
 | 🧩 | [Previa de Feed](https://juanogloja.github.io/juano/previa-de-feed/) | Ordena tus fotos en la cuadrícula de tu perfil de IG y mide su armonía de color de 0 a 100. | [código](https://github.com/Juanogloja/juano/tree/main/previa-de-feed) |
 | 🔤 | [Letras Bonitas](https://juanogloja.github.io/juano/letras-bonitas/) | 15 estilos de letra (negrita, gótica, burbujas…) para tu bio y captions de IG; toca para copiar. | [código](https://github.com/Juanogloja/juano/tree/main/letras-bonitas) |
 | 💬 | [Subtítulos SRT](https://juanogloja.github.io/juano/subtitulos-srt/) | Convierte tu guion en subtítulos .srt con tiempos para reels, con vista previa en vivo. | [código](https://github.com/Juanogloja/juano/tree/main/subtitulos-srt) |

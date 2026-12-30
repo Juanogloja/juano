@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portadas de Destacadas de Instagram: generador gratis de iconos y covers · Juano Labs</title>
+<meta name="description" content="Crea portadas para tus historias destacadas de Instagram en segundos: elige emoji o letras, colores y estilo, arma un set a juego y descarga PNG 1080x1920. Gratis y sin subir nada.">
+<meta property="og:title" content="Portadas de Destacadas 🔆 · Covers para tus highlights de Instagram">
+<meta property="og:description" content="Emoji o letras, 10 fondos y un set a juego para tu perfil. Descarga en PNG 1080x1920 con la guía del círculo.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/portadas-destacadas/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔆</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/portadas-destacadas/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input[type=text]{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.chip:focus-visible,.em:focus-visible,.it:focus-visible,.sw:focus-visible,.x:focus-visible,input[type=range]:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.em{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);font-size:1.45rem;cursor:pointer;line-height:1}
+.em:hover{border-color:var(--pink)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line2)}
+.sw[aria-pressed=true]{border-color:#fff}
+.pv{position:relative;width:min(100%,270px);margin:0 auto;aspect-ratio:1080/1920}
+.pv canvas{width:100%;height:100%;display:block;border-radius:18px;border:1px solid var(--line2)}
+.guia{position:absolute;left:0;top:21.875%;width:100%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.5);pointer-events:none}
+.guia[hidden]{display:none}
+.circ{width:84px;height:84px;border-radius:50%;border:2px solid var(--line2);display:block;margin:0 auto}
+.set{display:flex;flex-wrap:wrap;gap:.9rem;margin:0;padding:0;list-style:none}
+.set li{position:relative;width:92px;text-align:center}
+.it{background:none;border:0;color:var(--text);cursor:pointer;font:inherit;font-size:.78rem;display:grid;gap:.3rem;justify-items:center;width:100%;padding:0}
+.it[aria-current=true] .circ{border-color:var(--pink)}
+.x{position:absolute;top:-6px;right:2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--text);cursor:pointer;line-height:1}
+.mini{display:flex;flex-wrap:wrap;gap:.4rem}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/portadas-destacadas">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Tu perfil, más pro</span>
+    <h1>Portadas de <span class="g">destacadas</span> a tu estilo</h1>
+    <p class="lead">Elige un emoji o unas letras, escoge colores y arma un set a juego para tus historias destacadas de Instagram. Descargas PNG de 1080×1920 con la guía del círculo. Todo pasa en tu celular: no se sube nada.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="t1">
+      <h2 id="t1">1 · Diseña tu portada</h2>
+      <label class="f">Icono (emoji o 1–2 letras)
+        <input type="text" id="ico" maxlength="8" value="✈️" autocomplete="off" inputmode="text" spellcheck="false">
+      </label>
+      <div class="mini" id="emojis" role="group" aria-label="Emojis rápidos"></div>
+      <label class="f">Nombre de la destacada (solo para tu set)
+        <input type="text" id="nom" maxlength="14" placeholder="ej: Viajes" autocomplete="off">
+      </label>
+      <h3 id="t2">Fondo</h3>
+      <div class="mini" id="fondos" role="group" aria-labelledby="t2"></div>
+      <h3 id="t3">Marco del icono</h3>
+      <ul class="chips" id="forma" aria-labelledby="t3"></ul>
+      <h3 id="t4">Color de letras</h3>
+      <ul class="chips" id="tinta" aria-labelledby="t4"></ul>
+      <label class="f"><span>Tamaño del icono: <span id="tamv">70</span>%</span>
+        <input type="range" id="tam" min="30" max="100" value="70">
+      </label>
+    </section>
+
+    <section class="card stack" aria-labelledby="t5">
+      <h2 id="t5">2 · Vista previa</h2>
+      <div class="pv" aria-live="polite">
+        <canvas id="cv" width="1080" height="1920" role="img" aria-label="Vista previa de la portada"></canvas>
+        <div class="guia" id="guia"></div>
+      </div>
+      <label class="row" style="gap:.5rem;align-items:center"><input type="checkbox" id="vguia" checked> Mostrar guía del círculo (lo que ve IG)</label>
+      <div class="row">
+        <button class="btn p" id="descargar" type="button">⬇️ Descargar PNG</button>
+        <button class="btn ghost" id="agregar" type="button">➕ Agregar al set</button>
+        <button class="btn ghost" id="actualizar" type="button" hidden>💾 Guardar cambios</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card stack" aria-labelledby="t6">
+    <h2 id="t6">3 · Tu set (<span id="cuenta">0</span>/10)</h2>
+    <p class="muted" id="vacio">Aún no hay portadas. Diseña una y pulsa «Agregar al set» para ver cómo se verán juntas en tu perfil.</p>
+    <ul class="set" id="set" aria-label="Portadas de tu set"></ul>
+    <p class="sr" id="estado" role="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir diseño</button>
+      <button class="btn ghost" id="todo" type="button">⬇️ Descargar todo el set</button>
+    </div>
+    <p class="muted">En Instagram: Perfil → Destacadas → Nueva → elige las historias → «Editar portada» → sube tu PNG desde la galería.</p>
+  </section>
+</main>
+</body>
+</html>
