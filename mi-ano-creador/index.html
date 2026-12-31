@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Año Creador 2026: resumen de tu año en Instagram con tarjeta para historia · Juano Labs</title>
+<meta name="description" content="Resume tu año como creador de Instagram: seguidores ganados, crecimiento, publicaciones, tu tipo de año y una meta para 2027. Genera la tarjeta para tu historia gratis y sin subir nada.">
+<meta property="og:title" content="Mi Año Creador 🎆 · Tu resumen del año en Instagram">
+<meta property="og:description" content="Mete tus números de 2026 y descubre qué tipo de año tuviste, con tarjeta lista para tu historia y meta para 2027.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/mi-ano-creador/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/mi-ano-creador/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tipo{text-align:center;padding:1.2rem 0}
+.tipo .em{font-size:4.5rem;line-height:1}
+.tipo h3{font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:-.04em;margin:.4rem 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:0;padding:0;list-style:none}
+.stats li{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:.9rem;text-align:center}
+.stats b{display:block;font-size:1.7rem;letter-spacing:-.04em;font-weight:900}
+.stats span{font-size:.8rem;color:var(--muted)}
+.ins{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.ins li{padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line2);background:var(--card2);font-weight:700;font-size:.88rem}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/mi-ano-creador">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Cierre de año 2026</span>
+    <h1>Tu <span class="g">año creador</span> en una tarjeta</h1>
+    <p class="lead">Escribe tus números de 2026 y descubre qué tipo de año tuviste en Instagram: cuánto creciste, cuánto rindió cada publicación y una meta realista para 2027. Todo pasa en tu celular: no se sube nada.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tus números de 2026</h2>
+    <div class="grid2">
+      <label class="f">Seguidores el 1 de enero
+        <input id="ini" type="number" inputmode="numeric" min="0" max="1000000000" placeholder="ej: 320" autocomplete="off">
+      </label>
+      <label class="f">Seguidores hoy
+        <input id="fin" type="number" inputmode="numeric" min="0" max="1000000000" placeholder="ej: 1450" autocomplete="off">
+      </label>
+      <label class="f">Publicaciones del año (posts + reels)
+        <input id="pub" type="number" inputmode="numeric" min="0" max="5000" placeholder="ej: 120" autocomplete="off">
+      </label>
+      <label class="f">Tu mejor publicación: cuentas alcanzadas (opcional)
+        <input id="mejor" type="number" inputmode="numeric" min="0" max="1000000000" placeholder="ej: 18000" autocomplete="off">
+      </label>
+      <label class="f">Tu @ o nombre en la tarjeta (opcional)
+        <input id="nom" type="text" maxlength="24" placeholder="ej: @tuusuario" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="row"><button class="btn p big" id="calc" type="button">🎆 Ver mi año</button></div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="t2" hidden>
+    <h2 id="t2">Tu resumen</h2>
+    <div class="tipo" aria-live="polite">
+      <div class="em" id="temoji">🚀</div>
+      <h3 class="g" id="ttitulo"></h3>
+      <p class="lead muted" id="tdesc"></p>
+    </div>
+    <ul class="stats" id="stats"></ul>
+    <h3>Insignias del año</h3>
+    <ul class="ins" id="ins"></ul>
+    <h3>Tu meta para 2027</h3>
+    <p class="lead" id="meta"></p>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar resumen</button>
+    </div>
+    <p class="muted">Es un resumen con los datos que escribes tú; no se conecta a tu cuenta ni guarda nada.</p>
+  </section>
+</main>
+</body>
+</html>

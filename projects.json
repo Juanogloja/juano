@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/mi-ano-creador/",
+      "emoji": "🎆",
+      "name": "Mi Año Creador",
+      "desc": "Resume tu año en Instagram: seguidores ganados, crecimiento, tu tipo de año, insignias y una meta para 2027, con tarjeta para historia.",
+      "tags": [
+        "resumen",
+        "instagram",
+        "fin de año"
+      ],
+      "fecha": "2026-12-31"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/portadas-destacadas/",
       "emoji": "🔆",
       "name": "Portadas de Destacadas",
