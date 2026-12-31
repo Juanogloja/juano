@@ -30,3 +30,18 @@ if faltan:
     sm = sm.replace('</urlset>', ''.join('<url><loc>%s</loc></url>\n' % u for u in faltan) + '</urlset>')
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
 print('JSON-LD y noscript:', len(orden), 'proyectos · sitemap, URLs añadidas:', len(faltan))
+
+# 4) feed.xml (RSS): añade al principio los proyectos que falten, más nuevos primero
+import datetime
+fd = open('feed.xml', encoding='utf-8').read()
+nuevos = sorted((p for p in proy if '<guid>%s</guid>' % p['url'] not in fd), key=lambda p: p.get('fecha', ''))
+for p in nuevos:
+    f = datetime.date.fromisoformat(p.get('fecha', datetime.date.today().isoformat()))
+    dias = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; meses = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    fecha = '%s, %02d %s %d 12:00:00 +0000' % (dias[f.weekday()], f.day, meses[f.month - 1], f.year)
+    item = '<item><title>%s %s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>\n' % (
+        p.get('emoji', ''), escape(p['name'], quote=False), p['url'], p['url'], fecha, escape(p['desc'], quote=False))
+    fd = fd.replace('<language>es</language>\n', '<language>es</language>\n' + item, 1)
+if nuevos:
+    open('feed.xml', 'w', encoding='utf-8').write(fd)
+print('feed.xml, items añadidos:', len(nuevos))
