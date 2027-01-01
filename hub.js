@@ -38,12 +38,22 @@ function pintar() {
   }));
   $('nProy').textContent = proyectos.length;
 }
+let masTemas = false;
 function filtros() {
-  const tags = ['todos', 'nuevos', ...(favs.length ? ['guardados'] : []), ...new Set(proyectos.flatMap(p => p.tags || []))];
-  $('filtros').replaceChildren(...tags.map(t => {
+  const cuenta = {}; proyectos.forEach(p => (p.tags || []).forEach(t => { cuenta[t] = (cuenta[t] || 0) + 1; }));
+  const todas = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b));
+  const comunes = todas.filter(t => cuenta[t] > 1), raras = todas.filter(t => cuenta[t] === 1);
+  if (raras.includes(filtro)) masTemas = true;
+  const tags = ['todos', 'nuevos', ...(favs.length ? ['guardados'] : []), ...comunes, ...(masTemas ? raras : [])];
+  const chips = tags.map(t => {
     const b = el('button', 'chip', t === 'todos' ? 'Todos' : t === 'nuevos' ? '🆕 Nuevos' : t === 'guardados' ? '♥ Guardados (' + favs.length + ')' : '#' + t); b.type = 'button';
     b.setAttribute('aria-pressed', String(t === filtro)); b.onclick = () => { filtro = t; history.replaceState(null, '', t === 'todos' ? location.pathname : '#' + t); filtros(); pintar(); }; return b;
-  }));
+  });
+  if (raras.length) {
+    const m = el('button', 'chip', masTemas ? '− Menos temas' : '＋ Más temas (' + raras.length + ')'); m.type = 'button'; m.setAttribute('aria-expanded', String(masTemas));
+    m.onclick = () => { masTemas = !masTemas; filtros(); const n = $('filtros').lastElementChild; if (n) n.focus(); }; chips.push(m);
+  }
+  $('filtros').replaceChildren(...chips);
 }
 $('sorpresa').addEventListener('click', () => {
   if (!proyectos.length) return;

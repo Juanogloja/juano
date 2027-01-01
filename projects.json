@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/racha-creadora/",
+      "emoji": "🔥",
+      "name": "Racha Creadora",
+      "desc": "Calendario de constancia: marca los días que publicas, cuida tu racha, cumple tu meta del mes y compártelo en una historia.",
+      "tags": [
+        "constancia",
+        "instagram",
+        "hábitos"
+      ],
+      "fecha": "2027-01-01"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/mi-ano-creador/",
       "emoji": "🎆",
       "name": "Mi Año Creador",
