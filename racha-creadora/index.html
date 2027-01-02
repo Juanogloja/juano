@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racha Creadora: calendario de constancia para publicar en Instagram todos los días · Juano Labs</title>
+<meta name="description" content="Marca los días que publicas y mantén tu racha de constancia en Instagram. Calendario mensual, racha actual, mejor racha, meta del mes y tarjeta para historia. Gratis y sin subir nada.">
+<meta property="og:title" content="Racha Creadora 🔥 · Tu calendario de constancia en Instagram">
+<meta property="og:description" content="Marca cada día que publicas, cuida tu racha y comparte tu mes en una historia. Empieza 2027 con constancia.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/racha-creadora/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/racha-creadora/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.dia:focus-visible,.nav:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.mes{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.mes h2{margin:0;text-transform:capitalize;font-size:1.3rem}
+.nav{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font-size:1.2rem;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:.6rem 0 0;padding:0;list-style:none}
+.cal .h{text-align:center;font-size:.75rem;font-weight:800;color:var(--muted);padding:.2rem 0}
+.dia{width:100%;aspect-ratio:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer;display:grid;place-items:center;position:relative}
+.dia.on{background:var(--grad);color:#1b0f05;border-color:transparent}
+.dia.on::after{content:"🔥";position:absolute;right:2px;bottom:-1px;font-size:.7rem}
+.dia.hoy{box-shadow:0 0 0 2px var(--cyan)}
+.dia[disabled]{opacity:.3;cursor:default}
+.vacio{visibility:hidden}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:0;padding:0;list-style:none}
+.stats li{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:.9rem;text-align:center}
+.stats b{display:block;font-size:1.8rem;letter-spacing:-.04em;font-weight:900}
+.stats span{font-size:.8rem;color:var(--muted)}
+.barra{height:14px;border-radius:99px;background:var(--card2);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+.msg{font-size:1.05rem;font-weight:700}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/racha-creadora">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Constancia 2027</span>
+    <h1>Tu <span class="g">racha creadora</span>, día a día</h1>
+    <p class="lead">Toca cada día que publicas (post, reel o historia) y no rompas la cadena. Mira tu racha, tu mejor racha y tu meta del mes, y compártelo en tu historia para que te exijan. Se guarda solo en tu celular.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <div class="mes">
+      <button class="nav" id="ant" type="button" aria-label="Mes anterior">‹</button>
+      <h2 id="t1" aria-live="polite"></h2>
+      <button class="nav" id="sig" type="button" aria-label="Mes siguiente">›</button>
+    </div>
+    <ul class="cal" id="cal" aria-label="Calendario del mes: toca un día para marcarlo como publicado"></ul>
+    <p class="muted">Toca un día para marcar que publicaste. Solo puedes marcar hasta hoy.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t2">
+    <h2 id="t2">Tu progreso</h2>
+    <ul class="stats" id="stats" aria-live="polite"></ul>
+    <div class="barra" role="progressbar" aria-label="Avance de la meta del mes" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="pbi"></i></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="grid2">
+      <label class="f">Meta del mes (días publicando)
+        <input id="meta" type="number" inputmode="numeric" min="1" max="31" value="20">
+      </label>
+      <label class="f">Tu @ o nombre en la tarjeta (opcional)
+        <input id="nom" type="text" maxlength="24" placeholder="ej: @tuusuario" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar resumen</button>
+      <button class="btn ghost" id="borrar" type="button">🗑️ Borrar este mes</button>
+    </div>
+    <p class="muted">Todo se guarda en tu navegador; no hay cuentas ni se sube nada. Si limpias los datos del navegador, se borra.</p>
+  </section>
+</main>
+</body>
+</html>

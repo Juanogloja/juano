@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letras Bonitas para Instagram: generador de fuentes y tipografías para tu bio · Juano Labs</title>
+<meta name="description" content="Convierte tu texto en letras bonitas para la bio, captions y nombre de Instagram, TikTok y WhatsApp: negrita, cursiva, gótica, burbujas y más. Copia y pega gratis, sin instalar nada.">
+<meta property="og:title" content="Letras Bonitas ✨ · Fuentes para tu bio de Instagram">
+<meta property="og:description" content="Escribe una vez y copia 14 estilos de letra para tu bio, captions y nombre. Gratis y en tu navegador.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/letras-bonitas/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/letras-bonitas/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f textarea{min-height:100px;resize:vertical;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-size:1.1rem;padding:.8rem;line-height:1.5}
+.f textarea:focus-visible,.chip:focus-visible,.est:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.pista{font-size:.9rem;color:var(--muted)}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;grid-template-columns:1fr}
+@media(min-width:760px){.lista{grid-template-columns:1fr 1fr}}
+.est{display:grid;gap:.15rem;text-align:left;width:100%;border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:14px;padding:.7rem .9rem;font:inherit;cursor:pointer;min-height:64px}
+.est small{color:var(--dim);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.est span{font-size:1.2rem;word-break:break-word;white-space:pre-wrap}
+.est[aria-pressed=true]{border-color:var(--pink);background:rgba(255,61,129,.18)}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/letras-bonitas">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Tu bio con otra letra</span>
+    <h1>Letras <span class="g">bonitas</span> para Instagram</h1>
+    <p class="lead">Escribe tu nombre, bio o caption y toca el estilo que más te guste: se copia al instante, listo para pegar en Instagram, TikTok o WhatsApp.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tu texto</h2>
+    <label class="f">Escribe aquí
+      <textarea id="txt" maxlength="300" placeholder="Ej: Juano Labs · creador de contenido" spellcheck="false"></textarea>
+    </label>
+    <h2 id="t2">2 · Adorno (opcional)</h2>
+    <ul class="chips" id="adorno" aria-labelledby="t2"></ul>
+    <p class="pista">Todo pasa en tu navegador: lo que escribes no se sube a ningún sitio.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t3">
+    <h2 id="t3">3 · Toca para copiar</h2>
+    <ol class="lista" id="lista"></ol>
+    <p class="pista" id="aviso" aria-live="polite">Toca un estilo para copiarlo.</p>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="limpiar" type="button">🧹 Limpiar</button>
+    </div>
+    <p class="pista">Consejo: usa estas letras para tu nombre o una palabra clave, no para párrafos enteros. Los lectores de pantalla las leen mal y el buscador de Instagram no siempre las encuentra, así que deja tu @usuario en letra normal.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página no encontrada · Juano Labs</title>
+<meta name="description" content="Esta página no existe, pero Juano Labs tiene herramientas y juegos gratis para creadores de contenido. Mira los proyectos más nuevos.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="/juano/assets/jl.css">
+<style>
+.lista{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.lista a{display:flex;gap:.8rem;align-items:center;text-decoration:none;border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.8rem 1rem;min-height:56px}
+.lista a:hover{border-color:var(--text)}
+.lista span.e{font-size:1.6rem}.lista small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Error 404</span>
+    <h1>Esta página <span class="g">se perdió</span> 🧭</h1>
+    <p class="lead">El enlace no existe o cambió de lugar. No pasa nada: aquí tienes lo más nuevo de Juano Labs, todo gratis y en tu navegador.</p>
+    <div class="row" style="justify-content:center"><a class="btn p big" href="/juano/">🏠 Ir al inicio</a><a class="btn ghost big" href="https://www.instagram.com/diegx_xd_gl/" target="_blank" rel="noopener noreferrer">📸 Seguir @diegx_xd_gl</a></div>
+  </section>
+  <section class="card stack" aria-labelledby="n">
+    <h2 id="n">Lo más nuevo</h2>
+    <ul class="lista" id="lista"><li><a href="/juano/">Ver todos los proyectos →</a></li></ul>
+  </section>
+</main>
+<script>
+fetch('/juano/projects.json').then(function(r){return r.json()}).then(function(d){
+  var ul=document.getElementById('lista');ul.textContent='';
+  (d.projects||[]).slice(0,6).forEach(function(p){
+    var li=document.createElement('li'),a=document.createElement('a'),e=document.createElement('span'),w=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');
+    a.href=p.url;e.className='e';e.textContent=p.emoji||'✨';b.textContent=p.name;s.textContent=p.desc||'';
+    w.append(b,s);a.append(e,w);li.appendChild(a);ul.appendChild(li);
+  });
+}).catch(function(){});
+</script>
+</body>
+</html>

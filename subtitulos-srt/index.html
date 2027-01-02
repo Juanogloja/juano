@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subtítulos SRT para reels: convierte tu guion en subtítulos gratis · Juano Labs</title>
+<meta name="description" content="Pega tu guion y genera subtítulos .srt con tiempos para reels, TikTok y Shorts. Divide el texto en líneas cortas, vista previa en vivo y descarga gratis, sin subir nada.">
+<meta property="og:title" content="Subtítulos SRT ⏱️💬 · De guion a subtítulos en segundos">
+<meta property="og:description" content="Pega tu guion, elige tu velocidad y descarga el archivo .srt para tu reel. Gratis y sin subir nada.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/subtitulos-srt/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/subtitulos-srt/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f textarea{min-height:170px;resize:vertical;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:.8rem;line-height:1.5}
+.f textarea:focus-visible,.chip:focus-visible,.rango:focus-visible,.cue:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a0d12}
+.rango{width:100%;accent-color:var(--pink);min-height:36px}
+.pista{font-size:.9rem;color:var(--muted)}
+.cols{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:260px 1fr;align-items:start}}
+.tel{width:min(260px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:26px;border:2px solid var(--line2);background:linear-gradient(160deg,#2a1450,#5a1a3d 60%,#7a3a14);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 .8rem 22%}
+.tel .sub{background:rgba(0,0,0,.72);color:#fff;font:800 1.05rem/1.25 system-ui;padding:.35rem .6rem;border-radius:8px;text-align:center;white-space:pre-line;min-height:1.6em;max-width:100%}
+.tel .tc{position:absolute;top:.7rem;left:0;right:0;text-align:center;font:700 .8rem system-ui;color:rgba(255,255,255,.7)}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;max-height:340px;overflow:auto}
+.cue{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:center;border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:12px;padding:.5rem .7rem;font:inherit;text-align:left;width:100%;cursor:pointer;min-height:44px}
+.cue[aria-current=true]{border-color:var(--pink);background:rgba(255,61,129,.18)}
+.cue time{font:700 .75rem ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.cue span{white-space:pre-line}
+.stats{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:0;padding:0;list-style:none}
+.stats li{border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.6rem;text-align:center}
+.stats b{display:block;font-size:.75rem;color:var(--dim)}.stats strong{font-size:1.15rem}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/subtitulos-srt">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Subtítulos sin pagar apps</span>
+    <h1>De guion a <span class="g">subtítulos .srt</span></h1>
+    <p class="lead">Pega lo que dices en tu reel y obtén el archivo de subtítulos con tiempos, en líneas cortas que se leen bien en el celular. Pruébalo en vivo y descárgalo.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tu guion</h2>
+    <label class="f">Escribe o pega lo que dices
+      <textarea id="guion" placeholder="Ej: Si grabas reels y no sabes cómo poner subtítulos, esto es para ti. Pega tu guion aquí, elige tu velocidad y descarga el archivo listo." spellcheck="true"></textarea>
+    </label>
+    <h2 id="t2">2 · Velocidad al hablar</h2>
+    <ul class="chips" id="vel" aria-labelledby="t2"></ul>
+    <h2 id="t3">3 · Letras por subtítulo</h2>
+    <ul class="chips" id="max" aria-labelledby="t3"></ul>
+    <label class="pista" for="ini">Empieza en el segundo: <output id="ini-o">0,0</output></label>
+    <input class="rango" id="ini" type="range" min="0" max="10" step="0.5" value="0">
+    <p class="pista">Todo pasa en tu navegador: tu guion no se sube a ningún sitio.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t4">
+    <h2 id="t4">Resultado</h2>
+    <ul class="stats" id="stats" aria-live="polite"></ul>
+    <div class="cols">
+      <div>
+        <div class="tel" aria-label="Vista previa del reel con subtítulos"><div class="tc" id="tc">0:00,0</div><div class="sub" id="prev" aria-hidden="true">Tu subtítulo aparece aquí</div></div>
+        <div class="row" style="justify-content:center;margin-top:.7rem">
+          <button class="btn p" id="play" type="button">▶ Probar</button>
+        </div>
+      </div>
+      <ol class="lista" id="lista" aria-label="Subtítulos generados"></ol>
+    </div>
+    <div class="row">
+      <button class="btn p big" id="bajar" type="button">⬇️ Descargar .srt</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar texto SRT</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="limpiar" type="button">🧹 Limpiar</button>
+    </div>
+    <p class="pista">¿Cómo usarlo? En CapCut, InShot, Premiere o YouTube Studio importa el archivo .srt como subtítulos. Los tiempos son una estimación según tu velocidad: ajústalos al grabar.</p>
+  </section>
+</main>
+</body>
+</html>

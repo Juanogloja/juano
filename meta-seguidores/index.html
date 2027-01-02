@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuándo llego a mis seguidores? Calculadora de meta de seguidores en Instagram · Juano Labs</title>
+<meta name="description" content="Calculadora gratis: descubre en qué fecha llegarás a 1K, 10K o 100K seguidores en Instagram según tu ritmo de crecimiento. Escenarios, hitos y cuántos seguidores necesitas ganar por día.">
+<meta property="og:title" content="Meta de Seguidores 🎯 · ¿Cuándo llegas a tu meta en Instagram?">
+<meta property="og:description" content="Pon tus seguidores y tu ritmo: te decimos la fecha en que llegarás a tu meta, con 3 escenarios, hitos y tarjeta para tus historias.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/meta-seguidores/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/meta-seguidores/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input,.f select{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.f select:focus-visible,.chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.fecha{text-align:center;padding:1rem .5rem}
+.fecha .num{font:900 clamp(2.2rem,11vw,4rem)/1.05 system-ui;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fecha .rango{font-weight:700;color:var(--dim);margin-top:.5rem}
+.esc{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;padding:0;list-style:none}
+.esc li{border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.8rem;text-align:center}
+.esc b{display:block;font-size:.8rem;color:var(--dim)}
+.esc strong{display:block;margin-top:.25rem}
+.hitos{display:grid;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.95rem}
+.hitos li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line2);padding:.35rem 0}
+canvas.graf{width:100%;height:auto;aspect-ratio:900/420;border-radius:14px;background:var(--card2);border:1px solid var(--line2)}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/meta-seguidores">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Ponle fecha a tu meta</span>
+    <h1>¿Cuándo llegas a <span class="g">tus seguidores?</span></h1>
+    <p class="lead">Dinos cuántos seguidores tienes, cuántos quieres y a qué ritmo creces. Te damos la fecha estimada, 3 escenarios, los hitos del camino y una tarjeta para tus historias.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tu cuenta y tu meta</h2>
+    <div class="grid2">
+      <label class="f">Seguidores ahora
+        <input id="act" type="number" inputmode="numeric" min="1" max="100000000" placeholder="ej: 850" autocomplete="off">
+      </label>
+      <label class="f">Meta de seguidores
+        <input id="meta" type="number" inputmode="numeric" min="2" max="1000000000" placeholder="ej: 10000" autocomplete="off">
+      </label>
+    </div>
+    <ul class="chips" id="metas" aria-label="Metas rápidas"></ul>
+    <h2 id="t2">2 · Tu ritmo de crecimiento</h2>
+    <ul class="chips" id="modo" aria-labelledby="t2"></ul>
+    <div class="grid2">
+      <label class="f"><span id="rl">Seguidores nuevos por semana</span>
+        <input id="ritmo" type="number" inputmode="decimal" min="0.1" step="any" placeholder="ej: 40" autocomplete="off">
+      </label>
+      <label class="f">Plazo que te gustaría (opcional)
+        <select id="plazo">
+          <option value="0">Sin plazo</option><option value="30">30 días</option><option value="90">90 días</option>
+          <option value="180">6 meses</option><option value="365">1 año</option>
+        </select>
+      </label>
+    </div>
+    <div class="row"><button class="btn p big" id="calc" type="button">🎯 Calcular mi fecha</button></div>
+    <p class="muted" id="err" role="alert" hidden></p>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="t3" hidden>
+    <h2 id="t3">Tu fecha estimada</h2>
+    <div class="fecha" aria-live="polite">
+      <div class="num" id="rec">—</div>
+      <div class="rango" id="rango"></div>
+    </div>
+    <ul class="esc" id="esc"></ul>
+    <canvas class="graf" id="graf" width="900" height="420" role="img" aria-label="Gráfica de tu crecimiento estimado"></canvas>
+    <p id="need" class="lead"></p>
+    <h3>Hitos del camino</h3>
+    <ul class="hitos" id="hitos"></ul>
+    <p class="muted">Es una proyección con tu ritmo actual, no una garantía: el crecimiento real sube y baja con tu contenido.</p>
+    <div class="row">
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar resumen</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

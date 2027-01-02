@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuánto cobrar por un post o reel en Instagram? Calculadora de tarifas · Cuánto Cobrar · Juano Labs</title>
+<meta name="description" content="Calculadora gratis de tarifas para creadores: descubre cuánto cobrar por un reel, post o historias en Instagram según tus seguidores, engagement, nicho y país. Incluye mensaje listo para enviar a marcas.">
+<meta property="og:title" content="Cuánto Cobrar 💸 · Calcula tu tarifa como creador en Instagram">
+<meta property="og:description" content="Pon tus seguidores y engagement y recibe un rango de precio para reels, posts e historias, más un mensaje para negociar con marcas.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/cuanto-cobrar/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/cuanto-cobrar/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.f{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.f input,.f select{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;padding:0 .8rem}
+.f input:focus-visible,.f select:focus-visible,.chip:focus-visible,.sw input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{padding:.55rem .9rem;min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.sw{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:#ff3d81}
+.precio{text-align:center;padding:1.2rem .5rem}
+.precio .num{font:900 clamp(3rem,16vw,5.5rem)/1 system-ui;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.precio .rango{font-weight:700;color:var(--dim);margin-top:.4rem}
+.desg{display:grid;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.92rem}
+.desg li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line2);padding:.35rem 0}
+.msg{white-space:pre-wrap;border:1px solid var(--line2);background:var(--card2);border-radius:14px;padding:.9rem;font-size:.95rem;line-height:1.5}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/cuanto-cobrar">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Deja de cobrar de menos</span>
+    <h1>¿Cuánto cobrar <span class="g">por tu contenido?</span></h1>
+    <p class="lead">Pon tus seguidores, tu engagement y tu nicho: te damos un rango de precio justo para reels, posts e historias, y un mensaje listo para enviar a la marca.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1 · Tu cuenta</h2>
+    <div class="grid2">
+      <label class="f">Seguidores
+        <input id="seg" type="number" inputmode="numeric" min="100" max="50000000" placeholder="ej: 12500" autocomplete="off">
+      </label>
+      <label class="f">Engagement % (opcional)
+        <input id="eng" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" placeholder="ej: 4.2 (no sabes: déjalo vacío)">
+      </label>
+      <label class="f">Nicho
+        <select id="nicho"></select>
+      </label>
+      <label class="f">País de la marca
+        <select id="pais"></select>
+      </label>
+    </div>
+    <h2 id="t2">2 · Qué vas a entregar</h2>
+    <ul class="chips" id="formatos" aria-labelledby="t2"></ul>
+    <label class="sw"><input type="checkbox" id="derechos"><span>La marca podrá usar mi contenido en sus anuncios (+30%)</span></label>
+    <label class="sw"><input type="checkbox" id="exclu"><span>Exclusividad: no trabajo con su competencia por 30 días (+25%)</span></label>
+    <div class="row"><button class="btn p big" id="calc" type="button">💸 Calcular mi tarifa</button></div>
+  </section>
+
+  <section class="card stack" id="res" aria-labelledby="t3" hidden>
+    <h2 id="t3">Tu tarifa sugerida</h2>
+    <div class="precio" aria-live="polite">
+      <div class="num" id="rec">$0</div>
+      <div class="rango" id="rango"></div>
+    </div>
+    <ul class="desg" id="desg"></ul>
+    <p class="muted">Es una estimación orientativa basada en promedios del mercado, no una garantía. Ajusta según tu experiencia, resultados y la campaña.</p>
+    <h3>Mensaje para la marca</h3>
+    <div class="msg" id="msg"></div>
+    <div class="row">
+      <button class="btn p" id="copiar" type="button">📋 Copiar mensaje</button>
+      <button class="btn v" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir cálculo</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
