@@ -17,7 +17,15 @@ function pintar() {
   const lista = proyectos.filter(p => (filtro === 'todos' || (filtro === 'guardados' ? favs.includes(clave(p)) : filtro === 'nuevos' ? esNuevo(p.fecha) : (p.tags || []).includes(filtro))) &&
     (!q || norm([p.name, p.desc, ...(p.tags || [])].join(' ')).includes(q)));
   $('cuenta').textContent = lista.length + (lista.length === 1 ? ' proyecto' : ' proyectos');
-  if (!lista.length) { $('grid').replaceChildren(el('p', 'vacio', filtro === 'guardados' && !q ? 'Aún no guardaste ninguno. Pulsa el ♡ de un proyecto para tenerlo a mano 💜' : 'No encontré nada con eso 🤔 Prueba otra palabra o quita el filtro.')); return; }
+  if (!lista.length) {
+    const v = el('p', 'vacio', filtro === 'guardados' && !q ? 'Aún no guardaste ninguno. Pulsa el ♡ de un proyecto para tenerlo a mano 💜' : 'No encontré nada con eso 🤔 Prueba otra palabra o quita el filtro.');
+    if (q || filtro !== 'todos') {
+      const l = el('button', 'btn sm ghost', '✕ Limpiar búsqueda y filtros'); l.type = 'button'; l.style.marginTop = '.8rem';
+      l.onclick = () => { busca = ''; filtro = 'todos'; $('q').value = ''; history.replaceState(null, '', location.pathname); filtros(); pintar(); $('q').focus(); };
+      v.append(document.createElement('br'), l);
+    }
+    $('grid').replaceChildren(v); return;
+  }
   $('grid').replaceChildren(...lista.map(p => {
     const a = el('article', 'p');
     if (esNuevo(p.fecha)) a.append(el('span', 'new', 'NUEVO'));
