@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preguntas para Historias de Instagram: ideas para la caja de preguntas y encuestas · Juano Labs</title>
+<meta name="description" content="Más de 100 preguntas listas para tu sticker de preguntas, encuestas y 'esto o aquello' en historias de Instagram, por nicho. Saca una al azar, guárdala y compártela. Gratis y sin subir nada.">
+<meta property="og:title" content="Preguntas para Historias 💬 · Ideas para la caja de preguntas de Instagram">
+<meta property="og:description" content="Nunca más te quedes sin qué preguntar: más de 100 ideas por nicho para conseguir respuestas en tus historias.">
+<meta property="og:image" content="https://juanogloja.github.io/juano/assets/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://juanogloja.github.io/juano/preguntas-historias/"><meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="canonical" href="https://juanogloja.github.io/juano/preguntas-historias/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/jl.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chip{min-height:44px;padding:0 .9rem;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);color:#1b0f05;border-color:transparent}
+.chip:focus-visible,.btn:focus-visible,.fav:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tarj{border-radius:22px;background:var(--card2);border:1px solid var(--line2);padding:1.4rem 1.1rem;text-align:center;display:grid;gap:.7rem;min-height:190px;align-content:center}
+.tarj .tipo{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tarj .q{font-size:clamp(1.3rem,5.5vw,1.9rem);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:0}
+.favs{margin:0;padding:0;list-style:none;display:grid;gap:.5rem}
+.favs li{display:flex;gap:.5rem;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
+.fav{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
+[hidden]{display:none!important}
+</style>
+<script defer src="../assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="juano" data-path="juano/preguntas-historias">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Historias que se responden</span>
+    <h1>Preguntas que <span class="g">sí te responden</span></h1>
+    <p class="lead">Elige tu nicho y saca una pregunta al azar para tu sticker de preguntas, encuesta o «esto o aquello». Guarda tus favoritas y compártela en tu historia. Todo queda en tu celular.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="t1">
+    <h2 id="t1">1. Tu nicho</h2>
+    <ul class="chips" id="nichos"></ul>
+    <h2 id="t2">2. Tipo de pregunta</h2>
+    <ul class="chips" id="tipos"></ul>
+  </section>
+
+  <section class="card stack" aria-labelledby="t3">
+    <h2 id="t3">3. Tu pregunta</h2>
+    <div class="tarj" aria-live="polite" aria-atomic="true">
+      <span class="tipo" id="tipo"></span>
+      <p class="q" id="q"></p>
+    </div>
+    <div class="row">
+      <button class="btn v" id="otra" type="button">🎲 Otra pregunta</button>
+      <button class="btn ghost" id="guardar" type="button">⭐ Guardar</button>
+      <button class="btn ghost" id="historia" type="button">📲 Compartir en historia</button>
+      <button class="btn ghost" id="enlace" type="button">🔗 Compartir reto</button>
+      <button class="btn ghost" id="copiar" type="button">📋 Copiar</button>
+    </div>
+  </section>
+
+  <section class="card stack" aria-labelledby="t4">
+    <h2 id="t4">⭐ Mis favoritas</h2>
+    <ul class="favs" id="favs" aria-live="polite"></ul>
+    <p class="muted" id="vacio">Aún no guardas ninguna. Toca «Guardar» cuando una te guste.</p>
+    <p class="muted">Se guardan solo en tu navegador; no hay cuentas ni se sube nada.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -2,6 +2,19 @@
   "projects": [
     {
       "repo": "juano",
+      "url": "https://juanogloja.github.io/juano/preguntas-historias/",
+      "emoji": "💬",
+      "name": "Preguntas para Historias",
+      "desc": "Más de 100 preguntas por nicho para tu sticker de preguntas, encuestas y «esto o aquello»: saca una al azar, guarda favoritas y compártela en historia.",
+      "tags": [
+        "historias",
+        "instagram",
+        "engagement"
+      ],
+      "fecha": "2027-01-02"
+    },
+    {
+      "repo": "juano",
       "url": "https://juanogloja.github.io/juano/racha-creadora/",
       "emoji": "🔥",
       "name": "Racha Creadora",

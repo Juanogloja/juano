@@ -14,6 +14,7 @@
 
 |  | Proyecto | Qué hace | |
 |---|---|---|---|
+| 💬 | [Preguntas para Historias](https://juanogloja.github.io/juano/preguntas-historias/) | Más de 100 preguntas por nicho para tu sticker de preguntas, encuestas y «esto o aquello»: saca una al azar, guarda favoritas y compártela en historia. | [código](https://github.com/Juanogloja/juano/tree/main/preguntas-historias) |
 | 🔥 | [Racha Creadora](https://juanogloja.github.io/juano/racha-creadora/) | Calendario de constancia: marca los días que publicas, cuida tu racha, cumple tu meta del mes y compártelo en una historia. | [código](https://github.com/Juanogloja/juano/tree/main/racha-creadora) |
 | 🎆 | [Mi Año Creador](https://juanogloja.github.io/juano/mi-ano-creador/) | Resume tu año en Instagram: seguidores ganados, tu tipo de año, insignias y meta 2027, con tarjeta para historia. | [código](https://github.com/Juanogloja/juano/tree/main/mi-ano-creador) |
 | 🔆 | [Portadas de Destacadas](https://juanogloja.github.io/juano/portadas-destacadas/) | Crea portadas para tus destacadas de IG: emoji o letras, 10 fondos, set a juego y descarga PNG 1080x1920 con guía del círculo. | [código](https://github.com/Juanogloja/juano/tree/main/portadas-destacadas) |
